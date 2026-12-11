@@ -1,0 +1,2753 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="charter">
+  <title>Manifesto del Manager Potenziato da IA &amp; Framework delle 8 Dimensioni</title>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@100..900&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Charter palette & surfaces */
+      --background: #f7f4ec;
+      --surface-container-low: #fffdf8;
+      --surface-container: #ece5d4;
+      --surface-container-high: #e3dac4;
+
+      /* Ink */
+      --on-surface: #1c1f26;
+      --on-surface-variant: #4f5360;
+
+      /* Rules */
+      --outline: #b08d57;
+      --outline-variant: #d9cfb8;
+
+      /* Accents */
+      --primary: #14213d;
+      --on-primary: #f7f4ec;
+      --primary-container: #e3e6ee;
+      --on-primary-container: #14213d;
+      --secondary: #2d5a4a;
+      --tertiary: #8a6a35;
+      --error: #9b2c2c;
+      --on-error: #f7f4ec;
+
+      /* Data series */
+      --data-1: #14213d;
+      --data-1-fill: rgba(20, 33, 61, 0.14);
+      --data-2: #8a6a35;
+      --data-3: #2d5a4a;
+      --data-4: #5b7aa0;
+      --data-context: #c2bba9;
+
+      /* Fonts */
+      --font-headline: 'Libre Caslon Text', serif;
+      --font-body: 'Inter', sans-serif;
+      --font-label: 'Inter', sans-serif;
+      --font-mono: 'IBM Plex Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.125rem;
+      --rounded-lg: 0.125rem;
+      --rounded-full: 0.125rem;
+
+      /* Style effects */
+      --brass-rule: 2px solid var(--outline);
+      --hairline: 1px solid var(--outline-variant);
+      --leaf-underline: 0 1px 0 var(--outline-variant);
+
+      /* Semantic & focus */
+      --positive: #2d5a4a;
+      --warning: #8a6a35;
+      --focus: #14213d;
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.25rem, 1.4rem + 3.2vw, 3.75rem);
+      --headline-size: clamp(1.625rem, 1.2rem + 1.8vw, 2.35rem);
+      --subhead-size: clamp(1.15rem, 1.05rem + 0.5vw, 1.375rem);
+      --body-size: clamp(1rem, 0.96rem + 0.22vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { overflow-x: clip; margin: 0; padding: 0; }
+    header { position: static !important; }
+
+    body {
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: var(--primary);
+      text-decoration: underline;
+      text-decoration-color: var(--outline);
+      text-underline-offset: 3px;
+      text-decoration-thickness: 1px;
+      transition: text-decoration-thickness var(--dur-micro) var(--ease-out);
+    }
+    a:hover {
+      text-decoration-thickness: 2px;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    /* Title Band (Charter #1 & #2) */
+    .title-band {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-bottom: 3px solid var(--outline);
+      padding: var(--space-lg) var(--space-lg) var(--space-2xl);
+    }
+    .title-band-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .top-utility {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      padding-bottom: var(--space-lg);
+      border-bottom: 1px solid color-mix(in srgb, var(--outline) 45%, transparent);
+      margin-bottom: var(--space-xl);
+    }
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md) var(--space-lg);
+      align-items: center;
+    }
+    .nav-links a {
+      color: color-mix(in srgb, var(--on-primary) 86%, var(--primary));
+      text-decoration: none;
+      font-size: var(--label-size);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      padding: var(--space-xs) 0;
+      border-bottom: 1px solid transparent;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      transition: color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .nav-links a:hover, .nav-links a:focus-visible {
+      color: var(--on-primary);
+      border-bottom-color: var(--outline);
+    }
+    .title-band :focus-visible {
+      outline-color: var(--on-primary);
+    }
+
+    .lang-switch {
+      display: inline-flex;
+      border: 1px solid color-mix(in srgb, var(--outline) 75%, var(--on-primary));
+      border-radius: var(--rounded);
+      overflow: hidden;
+    }
+    .lang-btn {
+      background: transparent;
+      color: color-mix(in srgb, var(--on-primary) 82%, var(--primary));
+      border: none;
+      padding: var(--space-sm) var(--space-md);
+      font-size: var(--label-size);
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      min-height: 44px;
+      min-width: 52px;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .lang-btn[aria-pressed="true"] {
+      background: var(--on-primary);
+      color: var(--primary);
+    }
+    .lang-btn:hover:not([aria-pressed="true"]) {
+      background: color-mix(in srgb, var(--on-primary) 12%, var(--primary));
+      color: var(--on-primary);
+    }
+
+    .band-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: color-mix(in srgb, var(--outline) 75%, var(--on-primary));
+      margin: 0 0 var(--space-sm) 0;
+    }
+    .title-band h1 {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: var(--display-size);
+      line-height: 1.08;
+      letter-spacing: -0.01em;
+      color: var(--on-primary);
+      margin: 0 0 var(--space-md) 0;
+      max-width: 24ch;
+    }
+    .title-band h1 em {
+      font-style: italic;
+      color: color-mix(in srgb, var(--outline) 75%, var(--on-primary));
+    }
+    .title-band .lede {
+      font-size: clamp(1.05rem, 1rem + 0.35vw, 1.25rem);
+      line-height: 1.55;
+      color: color-mix(in srgb, var(--on-primary) 82%, var(--primary));
+      max-width: 64ch;
+      margin: 0 0 var(--space-lg) 0;
+      padding-bottom: var(--space-lg);
+      border-bottom: 1px solid color-mix(in srgb, var(--outline) 65%, transparent);
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      align-items: center;
+    }
+
+    /* Buttons (Charter squared 2px corners) */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      padding: 0.75rem var(--space-lg);
+      min-height: 44px;
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: 0.875rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      text-decoration: none;
+      border: 1px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn-primary:hover {
+      background: color-mix(in srgb, var(--primary) 85%, var(--on-surface));
+    }
+    .btn-on-navy {
+      background: var(--on-primary);
+      color: var(--primary);
+      border-color: var(--on-primary);
+    }
+    .btn-on-navy:hover {
+      background: var(--surface-container);
+    }
+    .btn-outline-on-navy {
+      background: transparent;
+      color: var(--on-primary);
+      border-color: color-mix(in srgb, var(--outline) 75%, var(--on-primary));
+    }
+    .btn-outline-on-navy:hover {
+      background: color-mix(in srgb, var(--on-primary) 12%, var(--primary));
+    }
+    .btn-secondary {
+      background: transparent;
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+    .btn-secondary:hover {
+      background: var(--primary-container);
+    }
+    .btn-subtle {
+      background: var(--surface-container);
+      color: var(--on-surface);
+      border-color: var(--outline-variant);
+    }
+    .btn-subtle:hover {
+      background: var(--surface-container-high);
+    }
+
+    /* Main Page Grid */
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-2xl);
+      padding: var(--space-2xl) var(--space-lg) var(--space-3xl);
+      max-width: 1200px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Section Header (Charter #5) */
+    .section-head {
+      border-top: var(--brass-rule);
+      padding-top: var(--space-md);
+      border-bottom: var(--hairline);
+      padding-bottom: var(--space-md);
+      margin-bottom: var(--space-xl);
+    }
+    .section-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--tertiary);
+      margin: 0 0 var(--space-xs) 0;
+    }
+    .section-head h2 {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: var(--headline-size);
+      line-height: 1.12;
+      letter-spacing: -0.01em;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm) 0;
+    }
+    .section-intro {
+      color: var(--on-surface-variant);
+      max-width: 68ch;
+      margin: 0;
+    }
+
+    /* Figure Cards (Charter #3 & #4) */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr));
+      gap: var(--space-lg);
+      margin-bottom: var(--space-xl);
+    }
+    .figure-card {
+      background: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      box-shadow: var(--leaf-underline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .figure-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--on-surface-variant);
+      margin: 0 0 var(--space-xs) 0;
+    }
+    .figure-value {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: clamp(2rem, 1.6rem + 1.2vw, 2.75rem);
+      line-height: 1.05;
+      font-variant-numeric: tabular-nums lining-nums;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .figure-delta {
+      font-size: 0.875rem;
+      color: var(--tertiary);
+      font-weight: 600;
+      margin-top: var(--space-sm);
+      line-height: 1.4;
+    }
+    .figure-source {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      margin-top: var(--space-xs);
+    }
+
+    /* Manifesto Asymmetric Layout */
+    .manifesto-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .manifesto-prose {
+      max-width: 65ch;
+    }
+    .manifesto-prose p {
+      margin: 0 0 var(--space-md) 0;
+    }
+    .pull-statement {
+      border-left: 3px solid var(--primary);
+      padding: var(--space-sm) var(--space-lg);
+      margin: var(--space-lg) 0;
+      background: var(--surface-container-low);
+      box-shadow: var(--leaf-underline);
+    }
+    .pull-statement p {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      line-height: 1.42;
+      color: var(--primary);
+      margin: 0 0 var(--space-xs) 0;
+    }
+    .pull-statement cite {
+      font-style: normal;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+    }
+
+    .pledge-clauses {
+      background: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      box-shadow: var(--leaf-underline);
+      padding: var(--space-lg);
+      border-radius: var(--rounded-lg);
+    }
+    .pledge-clauses h3 {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      margin: 0 0 var(--space-md) 0;
+      color: var(--primary);
+    }
+    .clause-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: var(--space-md);
+    }
+    .clause-item {
+      display: grid;
+      grid-template-columns: 2.25rem minmax(0, 1fr);
+      gap: var(--space-sm);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--hairline);
+    }
+    .clause-item:last-child {
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+    .clause-num {
+      font-family: var(--font-mono);
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--tertiary);
+      font-variant-numeric: tabular-nums;
+      padding-top: 2px;
+    }
+    .clause-title {
+      font-weight: 600;
+      color: var(--on-surface);
+      margin: 0 0 0.2rem 0;
+    }
+    .clause-desc {
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+      line-height: 1.5;
+    }
+
+    /* 8 Dimensions Explorer + Interactive Radar */
+    .dimensions-workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .dimensions-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .dim-card {
+      background: var(--surface-container-low);
+      border-top: 2px solid var(--outline-variant);
+      box-shadow: var(--leaf-underline);
+      padding: var(--space-md);
+      border-radius: var(--rounded-lg);
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out), border-top-color var(--dur-micro) var(--ease-out);
+      border-left: none;
+      border-right: none;
+      border-bottom: none;
+      min-height: 44px;
+    }
+    .dim-card:hover {
+      background: var(--surface-container);
+      border-top-color: var(--outline);
+    }
+    .dim-card[aria-selected="true"] {
+      background: var(--primary-container);
+      border-top: 2px solid var(--primary);
+    }
+    .dim-code {
+      font-family: var(--font-mono);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--tertiary);
+      letter-spacing: 0.06em;
+    }
+    .dim-card[aria-selected="true"] .dim-code {
+      color: var(--primary);
+    }
+    .dim-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.0625rem;
+      line-height: 1.25;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .dim-shift {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+      line-height: 1.42;
+    }
+
+    .dim-detail-panel {
+      background: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      box-shadow: var(--leaf-underline);
+      padding: var(--space-lg);
+      border-radius: var(--rounded-lg);
+      margin-top: var(--space-lg);
+    }
+    .dim-detail-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--hairline);
+      margin-bottom: var(--space-md);
+    }
+    .dim-detail-header h3 {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      margin: 0;
+      color: var(--primary);
+    }
+    .tag-stamp {
+      display: inline-block;
+      border: 1px solid var(--outline);
+      color: var(--tertiary);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 0.2rem 0.5rem;
+      border-radius: var(--rounded);
+    }
+    .dim-detail-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .dim-detail-block h4 {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--tertiary);
+      margin: 0 0 var(--space-xs) 0;
+    }
+    .dim-detail-block p {
+      font-size: 0.9375rem;
+      margin: 0;
+      color: var(--on-surface);
+      line-height: 1.5;
+    }
+
+    /* Interactive Radar & Maturity Panel */
+    .radar-panel {
+      background: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      box-shadow: var(--leaf-underline);
+      padding: var(--space-lg);
+      border-radius: var(--rounded-lg);
+    }
+    .radar-panel h3 {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      margin: 0 0 var(--space-xs) 0;
+      color: var(--primary);
+    }
+    .radar-subtitle {
+      font-size: 0.9rem;
+      color: var(--on-surface-variant);
+      margin: 0 0 var(--space-md) 0;
+    }
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .preset-btn {
+      background: var(--surface-container);
+      color: var(--on-surface);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: 0.45rem 0.75rem;
+      font-size: 0.8125rem;
+      font-weight: 500;
+      cursor: pointer;
+      min-height: 44px;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .preset-btn[aria-pressed="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .preset-btn:hover:not([aria-pressed="true"]) {
+      background: var(--surface-container-high);
+    }
+    .chart-box {
+      position: relative;
+      min-height: 320px;
+      height: 320px;
+      width: 100%;
+      margin: var(--space-sm) 0 var(--space-md);
+    }
+    .radar-readout {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container);
+      border-top: var(--hairline);
+      margin-bottom: var(--space-md);
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+    .radar-score-val {
+      font-family: var(--font-headline);
+      font-size: 1.5rem;
+      font-variant-numeric: tabular-nums lining-nums;
+      color: var(--primary);
+    }
+    .radar-stage-badge {
+      font-family: var(--font-mono);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .sliders-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-sm) var(--space-md);
+    }
+    .slider-item label {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--on-surface-variant);
+      margin-bottom: 0.2rem;
+    }
+    .slider-item input[type="range"] {
+      width: 100%;
+      accent-color: var(--primary);
+      cursor: pointer;
+      min-height: 28px;
+    }
+
+    /* Values Matrix Section */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-lg);
+      align-items: center;
+    }
+    .filter-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--on-surface-variant);
+      margin-right: var(--space-sm);
+    }
+    .filter-btn {
+      background: transparent;
+      color: var(--on-surface);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: 0.45rem 0.85rem;
+      font-size: 0.8125rem;
+      font-weight: 500;
+      cursor: pointer;
+      min-height: 44px;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .filter-btn[aria-pressed="true"] {
+      background: var(--primary-container);
+      color: var(--primary);
+      border-color: var(--primary);
+      font-weight: 600;
+    }
+    .filter-btn:hover:not([aria-pressed="true"]) {
+      background: var(--surface-container);
+    }
+
+    .matrix-table-wrap {
+      overflow-x: auto;
+      background: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      box-shadow: var(--leaf-underline);
+      border-radius: var(--rounded-lg);
+    }
+    table.charter-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.9375rem;
+    }
+    table.charter-table thead th {
+      background: var(--surface-container-high);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--on-surface);
+      padding: var(--space-md);
+      border-bottom: var(--brass-rule);
+      vertical-align: bottom;
+    }
+    table.charter-table tbody td {
+      padding: var(--space-md);
+      border-bottom: var(--hairline);
+      vertical-align: top;
+      line-height: 1.5;
+    }
+    table.charter-table tbody tr:hover {
+      background: var(--surface-container);
+    }
+    table.charter-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+    .matrix-axis-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      color: var(--primary);
+      margin: 0 0 0.25rem 0;
+    }
+    .matrix-cat-tag {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--tertiary);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .matrix-equilibrium {
+      color: var(--secondary);
+      font-weight: 600;
+    }
+    .matrix-risk {
+      color: var(--error);
+    }
+    .matrix-metric {
+      font-family: var(--font-mono);
+      font-size: 0.8125rem;
+      color: var(--primary);
+      background: var(--primary-container);
+      padding: 0.15rem 0.4rem;
+      border-radius: var(--rounded);
+      display: inline-block;
+      margin-top: var(--space-xs);
+    }
+
+    .delegation-rule-band {
+      margin-top: var(--space-xl);
+      background: var(--surface-container);
+      border-top: var(--brass-rule);
+      padding: var(--space-lg);
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .delegation-col h3 {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.125rem;
+      margin: 0 0 var(--space-xs) 0;
+      color: var(--primary);
+    }
+    .delegation-col p {
+      margin: 0;
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+    }
+
+    /* Community of Practice Form & Registry */
+    .cop-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .form-card, .registry-card {
+      background: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      box-shadow: var(--leaf-underline);
+      padding: var(--space-lg);
+      border-radius: var(--rounded-lg);
+    }
+    .form-card h3, .registry-card h3 {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      margin: 0 0 var(--space-xs) 0;
+      color: var(--primary);
+    }
+    .form-intro {
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+      margin: 0 0 var(--space-lg) 0;
+    }
+    .form-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-md);
+    }
+    .field-group {
+      margin-bottom: var(--space-md);
+    }
+    .field-label {
+      display: block;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface);
+      margin-bottom: var(--space-xs);
+    }
+    .field-input, .field-select, .field-textarea {
+      width: 100%;
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: 0.65rem 0.85rem;
+      font-size: 0.9375rem;
+      min-height: 44px;
+      transition: border-color var(--dur-micro) var(--ease-out);
+    }
+    .field-select {
+      padding-right: 2rem;
+    }
+    .field-textarea {
+      min-height: 88px;
+      resize: vertical;
+    }
+    .field-input:focus, .field-select:focus, .field-textarea:focus {
+      border-color: var(--primary);
+    }
+    .field-error {
+      font-size: 0.8125rem;
+      color: var(--error);
+      margin-top: var(--space-xs);
+      display: none;
+    }
+    .field-error.visible {
+      display: block;
+    }
+    .checkbox-group {
+      display: flex;
+      gap: var(--space-sm);
+      align-items: flex-start;
+      margin-bottom: var(--space-md);
+    }
+    .checkbox-group input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      margin-top: 2px;
+      accent-color: var(--primary);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+    .checkbox-group label {
+      font-size: 0.9375rem;
+      line-height: 1.45;
+      color: var(--on-surface);
+      cursor: pointer;
+    }
+    .form-feedback {
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      margin-top: var(--space-md);
+      font-size: 0.9375rem;
+      display: none;
+    }
+    .form-feedback.visible {
+      display: block;
+    }
+    .form-feedback.error {
+      background: color-mix(in srgb, var(--error) 10%, var(--surface-container-low));
+      border-left: 3px solid var(--error);
+      color: var(--error);
+    }
+    .form-feedback.success {
+      background: color-mix(in srgb, var(--positive) 10%, var(--surface-container-low));
+      border-left: 3px solid var(--positive);
+      color: var(--positive);
+    }
+
+    /* Certificate / Attestato Card */
+    .certificate-box {
+      margin-top: var(--space-lg);
+      background: var(--surface-container);
+      border: 1px solid var(--outline);
+      border-top: 3px solid var(--primary);
+      padding: var(--space-lg);
+      border-radius: var(--rounded);
+    }
+    .certificate-box.hidden {
+      display: none;
+    }
+    .cert-kicker {
+      font-family: var(--font-mono);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--tertiary);
+      margin: 0 0 var(--space-xs) 0;
+    }
+    .cert-name {
+      font-family: var(--font-headline);
+      font-size: 1.5rem;
+      color: var(--primary);
+      margin: 0 0 var(--space-xs) 0;
+    }
+    .cert-meta {
+      font-size: 0.9rem;
+      color: var(--on-surface-variant);
+      margin: 0 0 var(--space-md) 0;
+    }
+    .cert-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    /* Registry list */
+    .registry-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+      padding-bottom: var(--space-md);
+      border-bottom: var(--hairline);
+      margin-bottom: var(--space-md);
+    }
+    .registry-count {
+      font-family: var(--font-mono);
+      font-size: 0.875rem;
+      color: var(--tertiary);
+      font-weight: 600;
+    }
+    .empty-state {
+      padding: var(--space-xl) var(--space-md);
+      background: var(--surface-container);
+      border: var(--hairline);
+      text-align: left;
+    }
+    .empty-state p {
+      margin: 0 0 var(--space-xs) 0;
+      color: var(--on-surface-variant);
+      font-size: 0.9375rem;
+    }
+    .registry-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .registry-item {
+      padding: var(--space-md);
+      background: var(--background);
+      border-bottom: var(--hairline);
+      border-left: 2px solid var(--outline);
+    }
+    .registry-item-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+    .registry-item-name {
+      font-weight: 600;
+      color: var(--primary);
+    }
+    .registry-item-date {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--on-surface-variant);
+    }
+    .registry-item-role {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      margin-top: 0.15rem;
+    }
+    .registry-item-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      margin-top: var(--space-sm);
+    }
+    .registry-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-top: var(--space-lg);
+      padding-top: var(--space-md);
+      border-top: var(--hairline);
+    }
+
+    /* Sources & Scientific Literature */
+    .sources-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .source-card {
+      background: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      box-shadow: var(--leaf-underline);
+      padding: var(--space-lg);
+      border-radius: var(--rounded-lg);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .source-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+    .source-year {
+      font-family: var(--font-mono);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--tertiary);
+    }
+    .source-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.0625rem;
+      line-height: 1.3;
+      color: var(--primary);
+      margin: 0;
+    }
+    .source-authors {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .source-summary {
+      font-size: 0.9rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+      line-height: 1.5;
+    }
+    .source-ref {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--on-surface-variant);
+      padding-top: var(--space-sm);
+      border-top: var(--hairline);
+      word-break: break-word;
+    }
+
+    .gh-pages-note {
+      margin-top: var(--space-xl);
+      background: var(--surface-container);
+      border-top: var(--brass-rule);
+      padding: var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+    }
+    .gh-pages-note h3 {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.125rem;
+      margin: 0 0 var(--space-xs) 0;
+      color: var(--primary);
+    }
+    .gh-pages-note p {
+      margin: 0;
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+    }
+
+    footer {
+      border-top: var(--brass-rule);
+      background: var(--surface-container);
+      padding: var(--space-xl) var(--space-lg);
+      color: var(--on-surface-variant);
+      font-size: 0.875rem;
+    }
+    .footer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-md);
+      align-items: center;
+    }
+
+    /* Container queries for dense components */
+    .cop-container { container-type: inline-size; }
+    @container (max-width: 520px) {
+      .form-row-2 { grid-template-columns: 1fr; }
+      .sliders-grid { grid-template-columns: 1fr; }
+    }
+
+    /* Page-level responsive breakpoint */
+    @media (max-width: 880px) {
+      .manifesto-layout,
+      .dimensions-workspace,
+      .cop-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 640px) {
+      .title-band { padding: var(--space-md) var(--space-md) var(--space-xl); }
+      .page-grid { padding: var(--space-xl) var(--space-md); gap: var(--space-xl); }
+      .form-row-2, .sliders-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Charter Navy Title Band -->
+  <header class="title-band">
+    <div class="title-band-inner">
+      <div class="top-utility">
+        <nav class="nav-links" aria-label="Navigazione principale">
+          <a href="#manifesto" data-i18n="nav_manifesto">Il Manifesto</a>
+          <a href="#dimensioni" data-i18n="nav_dimensions">8 Dimensioni</a>
+          <a href="#matrice" data-i18n="nav_matrix">Matrice dei Valori</a>
+          <a href="#comunita" data-i18n="nav_community">Comunità di Pratica</a>
+          <a href="#fonti" data-i18n="nav_sources">Fonti Scientifiche</a>
+        </nav>
+        <div class="lang-switch" role="group" aria-label="Selettore lingua">
+          <button type="button" class="lang-btn" id="btn-lang-it" aria-pressed="true" onclick="setLanguage('it')">IT</button>
+          <button type="button" class="lang-btn" id="btn-lang-en" aria-pressed="false" onclick="setLanguage('en')">EN</button>
+        </div>
+      </div>
+
+      <p class="band-kicker" data-i18n="hero_kicker">Carta Istituzionale &amp; Modello Operativo — Edizione Bilingue 2026</p>
+      <h1 id="hero-title">Manifesto del Manager <em>Potenziato da IA</em> e Framework delle 8 Dimensioni</h1>
+      <p class="lede" data-i18n="hero_lede">Dalla razionalizzazione algoritmica alla leadership aumentata: una sintesi operativa di nove studi internazionali su HRM, intelligenza collaborativa, governance etica e controllo umano significativo.</p>
+
+      <div class="hero-actions">
+        <a href="#comunita" class="btn btn-on-navy" data-i18n="hero_cta_sign">Sottoscrivi il Manifesto</a>
+        <a href="#dimensioni" class="btn btn-outline-on-navy" data-i18n="hero_cta_explore">Esplora le 8 Dimensioni</a>
+        <button type="button" class="btn btn-outline-on-navy" onclick="downloadManifestoTxt()" data-i18n="hero_cta_download">Scarica Testo (.txt)</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-grid">
+    <!-- SECTION 1: MANIFESTO -->
+    <section id="manifesto" aria-labelledby="sec-manifesto-title">
+      <div class="section-head">
+        <p class="section-kicker" data-i18n="sec1_kicker">01 — Presentazione del Manifesto</p>
+        <h2 id="sec-manifesto-title" data-i18n="sec1_title">Perché l'automazione da sola non genera leadership aumentata</h2>
+        <p class="section-intro" data-i18n="sec1_intro">Le evidenze empiriche mostrano un divario netto tra la retorica sull'intelligenza artificiale e la pratica aziendale: senza governance intenzionale, l'IA viene ridotta a strumento di tagli e controllo, erodendo autonomia e fiducia.</p>
+      </div>
+
+      <div class="kpi-grid" id="kpi-grid"></div>
+
+      <div class="manifesto-layout">
+        <div class="manifesto-prose">
+          <p data-i18n="manifesto_p1">Nelle organizzazioni post-digitali, la domanda centrale per chi guida persone e processi non è se adottare l'intelligenza artificiale, ma con quale architettura sociotecnica integrarla. Gli studi sul campo rivelano che l'adozione aziendale resta spesso ancorata a logiche di efficienza a breve termine e razionalizzazione dei costi, mentre il potenziale predittivo e formativo viene lasciato in secondo piano.</p>
+          <p data-i18n="manifesto_p2">Eppure, quando l'IA assorbe le attività ripetitive, amministrative e di sintesi documentale, emerge uno spazio decisivo per il management: liberare tempo e attenzione cognitiva per l'ascolto, il coaching, l'allineamento strategico e la cura delle relazioni. Il Manager Potenziato da IA non compete con la macchina sul calcolo né abdica al cosiddetto effetto «scatola nera».</p>
+
+          <blockquote class="pull-statement">
+            <p data-i18n="manifesto_quote">«L'IA potenzia autenticamente il lavoro solo quando il flusso riprogettato crea valore netto durevole, preserva il controllo umano significativo, garantisce responsabilità e rimedio e sostiene percorsi concreti di apprendimento, carriera e senso.»</p>
+            <cite data-i18n="manifesto_quote_cite">Sintesi del framework CIVIC-AI sulla collaborazione uomo–agente (Wu, Ziems, Kan &amp; Yang, 2026)</cite>
+          </blockquote>
+
+          <p data-i18n="manifesto_p3">Questo Manifesto formalizza sei impegni etici e manageriali e li traduce in otto dimensioni operative verificabili. È pensato come carta pubblica e strumento di lavoro per dirigenti, HR leader, rappresentanze dei lavoratori e comunità di pratica impegnate a governare la transizione algoritmica con rigore umano.</p>
+        </div>
+
+        <aside class="pledge-clauses" aria-labelledby="clauses-heading">
+          <h3 id="clauses-heading" data-i18n="clauses_heading">I Sei Impegni Fondativi del Manifesto</h3>
+          <ol class="clause-list" id="clause-list"></ol>
+        </aside>
+      </div>
+    </section>
+
+    <!-- SECTION 2: 8 DIMENSIONS FRAMEWORK -->
+    <section id="dimensioni" aria-labelledby="sec-dim-title">
+      <div class="section-head">
+        <p class="section-kicker" data-i18n="sec2_kicker">02 — Architettura Operativa</p>
+        <h2 id="sec-dim-title" data-i18n="sec2_title">Il Framework delle 8 Dimensioni del Manager Potenziato da IA</h2>
+        <p class="section-intro" data-i18n="sec2_intro">Seleziona ciascuna dimensione per esaminarne l'evidenza scientifica, i rischi organizzativi e gli indicatori di controllo; utilizza il profilo radar interattivo per simulare la maturità del tuo team.</p>
+      </div>
+
+      <div class="dimensions-workspace">
+        <div>
+          <div class="dimensions-grid" id="dimensions-grid" role="tablist" aria-label="Dimensioni del Framework"></div>
+          <div class="dim-detail-panel" id="dim-detail-panel" aria-live="polite"></div>
+        </div>
+
+        <div class="radar-panel cop-container">
+          <h3 data-i18n="radar_title">Profilo di Maturità sulle 8 Dimensioni</h3>
+          <p class="radar-subtitle" data-i18n="radar_subtitle">Confronta scenari empirici o regola i cursori da 1 a 5 per valutare l'equilibrio sociotecnico della tua organizzazione.</p>
+
+          <div class="preset-row" id="preset-row"></div>
+
+          <div class="chart-box">
+            <canvas id="radar-chart" aria-label="Grafico radar delle 8 dimensioni"></canvas>
+          </div>
+
+          <div class="radar-readout">
+            <div>
+              <span class="figure-label" data-i18n="radar_avg_label">Indice Medio di Maturità</span>
+              <div class="radar-score-val" id="radar-avg-val">3.0 / 5.0</div>
+            </div>
+            <div class="radar-stage-badge" id="radar-stage-label">Stadio 3 — Integrazione Analitica</div>
+          </div>
+
+          <div class="sliders-grid" id="sliders-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: AUGMENTED LEADERSHIP VALUES MATRIX -->
+    <section id="matrice" aria-labelledby="sec-matrix-title">
+      <div class="section-head">
+        <p class="section-kicker" data-i18n="sec3_kicker">03 — Matrice dei Valori</p>
+        <h2 id="sec-matrix-title" data-i18n="sec3_title">La Matrice dei Valori della Leadership Aumentata</h2>
+        <p class="section-intro" data-i18n="sec3_intro">La leadership aumentata opera in una zona di equilibrio sociotecnico tra gli imperativi di sistema (standardizzazione, velocità, controllo) e i fini umani (autonomia, equità, fiducia). Filtra gli assi per ambito di responsabilità.</p>
+      </div>
+
+      <div class="filter-bar" role="group" aria-label="Filtra matrice per ambito">
+        <span class="filter-label" data-i18n="filter_label">Ambito:</span>
+        <div id="matrix-filters" style="display:flex; flex-wrap:wrap; gap:var(--space-sm);"></div>
+      </div>
+
+      <div class="matrix-table-wrap">
+        <table class="charter-table">
+          <thead>
+            <tr>
+              <th scope="col" data-i18n="col_axis">Asse di Valore &amp; Ambito</th>
+              <th scope="col" data-i18n="col_equilibrium">Valore Aumentato (Equilibrio)</th>
+              <th scope="col" data-i18n="col_technocratic">Deriva Tecnocratica (Senza Mediazione)</th>
+              <th scope="col" data-i18n="col_traditional">Limite Tradizionale (Solo Intuizione)</th>
+              <th scope="col" data-i18n="col_governance">Presidio &amp; Metrica Indicativa</th>
+            </tr>
+          </thead>
+          <tbody id="matrix-tbody"></tbody>
+        </table>
+      </div>
+
+      <div class="delegation-rule-band">
+        <div class="delegation-col">
+          <h3 data-i18n="del_ai_title">Cosa Delegare agli Agenti IA</h3>
+          <p data-i18n="del_ai_desc">Attività in cui i guadagni di efficienza sono scalabili, le azioni restano reversibili e gli eventuali errori risultano facilmente ispezionabili: sintesi documentale, trascrizione, previsione probabilistica, rilevazione di anomalie.</p>
+        </div>
+        <div class="delegation-col">
+          <h3 data-i18n="del_human_title">Cosa Trattenere nell'Autorità Umana</h3>
+          <p data-i18n="del_human_desc">Decisioni che definiscono finalità, validità dei criteri, interpretazione del contesto culturale e impatti consequenziali su assunzioni, promozioni, sanzioni e sviluppo delle persone.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: COMMUNITY OF PRACTICE & PLEDGE FORM -->
+    <section id="comunita" aria-labelledby="sec-cop-title">
+      <div class="section-head">
+        <p class="section-kicker" data-i18n="sec4_kicker">04 — Adesione &amp; Comunità di Pratica</p>
+        <h2 id="sec-cop-title" data-i18n="sec4_title">Sottoscrivi il Manifesto e unisciti alla Comunità di Pratica</h2>
+        <p class="section-intro" data-i18n="sec4_intro">Registra la tua sottoscrizione per generare un attestato nominale scaricabile e contribuire al registro locale delle adesioni alla Comunità di Pratica sulla Leadership Aumentata.</p>
+      </div>
+
+      <div class="cop-grid">
+        <div class="form-card cop-container">
+          <h3 data-i18n="form_heading">Modulo di Sottoscrizione</h3>
+          <p class="form-intro" data-i18n="form_intro">I dati inseriti vengono salvati esclusivamente nel tuo spazio applicativo locale per generare il tuo attestato ed esportare il registro in formato CSV o testo.</p>
+
+          <form id="pledge-form" onsubmit="handlePledgeSubmit(event)" novalidate>
+            <div class="form-row-2">
+              <div class="field-group">
+                <label class="field-label" for="input-name" data-i18n="lbl_name">Nome e Cognome *</label>
+                <input class="field-input" type="text" id="input-name" name="name" required autocomplete="name">
+                <div class="field-error" id="err-name" data-i18n="err_name">Inserisci nome e cognome (almeno 2 caratteri).</div>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="input-role" data-i18n="lbl_role">Ruolo Organizzativo *</label>
+                <select class="field-select" id="input-role" name="role" required></select>
+              </div>
+            </div>
+
+            <div class="form-row-2">
+              <div class="field-group">
+                <label class="field-label" for="input-org" data-i18n="lbl_org">Organizzazione / Settore</label>
+                <input class="field-input" type="text" id="input-org" name="org" autocomplete="organization">
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="input-country" data-i18n="lbl_country">Paese</label>
+                <input class="field-input" type="text" id="input-country" name="country" value="Italia">
+              </div>
+            </div>
+
+            <div class="form-row-2">
+              <div class="field-group">
+                <label class="field-label" for="input-priority" data-i18n="lbl_priority">Dimensione Prioritaria (D1–D8)</label>
+                <select class="field-select" id="input-priority" name="priority"></select>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="input-maturity" data-i18n="lbl_maturity">Stadio di Maturità Attuale</label>
+                <select class="field-select" id="input-maturity" name="maturity"></select>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="input-note" data-i18n="lbl_note">Impegno Concreto o Caso d'Uso (opzionale)</label>
+              <textarea class="field-textarea" id="input-note" name="note"></textarea>
+            </div>
+
+            <div class="checkbox-group">
+              <input type="checkbox" id="chk-manifesto" required>
+              <label for="chk-manifesto" data-i18n="lbl_chk_manifesto">Sottoscrivo i sei impegni del Manifesto del Manager Potenziato da IA e il principio del controllo umano significativo.</label>
+            </div>
+            <div class="field-error" id="err-manifesto" style="margin-top:-0.5rem; margin-bottom:0.75rem;" data-i18n="err_manifesto">È necessario accettare i principi del Manifesto per procedere.</div>
+
+            <div class="checkbox-group">
+              <input type="checkbox" id="chk-cop" checked>
+              <label for="chk-cop" data-i18n="lbl_chk_cop">Aderisco alla Comunità di Pratica (CoP) per il confronto su metriche, governance etica e progettazione del lavoro.</label>
+            </div>
+
+            <button type="submit" class="btn btn-primary" data-i18n="btn_submit_pledge">Registra Sottoscrizione</button>
+            <div class="form-feedback" id="form-feedback" role="status" aria-live="polite"></div>
+          </form>
+
+          <div class="certificate-box hidden" id="certificate-box" aria-live="polite">
+            <p class="cert-kicker" data-i18n="cert_kicker">Attestato di Sottoscrizione</p>
+            <h4 class="cert-name" id="cert-name"></h4>
+            <p class="cert-meta" id="cert-meta"></p>
+            <div class="cert-actions">
+              <button type="button" class="btn btn-secondary" onclick="downloadLatestCertificate()" data-i18n="btn_dl_cert">Scarica Attestato (.txt)</button>
+            </div>
+          </div>
+        </div>
+
+        <aside class="registry-card" aria-labelledby="registry-heading">
+          <div class="registry-header">
+            <h3 id="registry-heading" data-i18n="reg_title">Registro Locale Firmatari &amp; CoP</h3>
+            <span class="registry-count" id="registry-count">0 adesioni</span>
+          </div>
+
+          <div id="registry-container"></div>
+
+          <div class="registry-actions">
+            <button type="button" class="btn btn-subtle" id="btn-export-csv" onclick="exportRegistryCsv()" data-i18n="btn_export_csv">Esporta CSV</button>
+            <button type="button" class="btn btn-subtle" id="btn-clear-reg" onclick="handleResetRegistry(this)" data-i18n="btn_clear_reg">Azzera Registro</button>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- SECTION 5: RESOURCES & SCIENTIFIC SOURCES -->
+    <section id="fonti" aria-labelledby="sec-sources-title">
+      <div class="section-head">
+        <p class="section-kicker" data-i18n="sec5_kicker">05 — Base Scientifica &amp; Risorse</p>
+        <h2 id="sec-sources-title" data-i18n="sec5_title">Fonti Scientifiche, Studi Empirici e Architettura Aperta</h2>
+        <p class="section-intro" data-i18n="sec5_intro">Ogni principio del Manifesto e ciascuna delle otto dimensioni poggia sulla letteratura accademica internazionale, sulle indagini empiriche europee e sulle linee guida regolatorie citate in questa sezione.</p>
+      </div>
+
+      <div class="filter-bar" role="group" aria-label="Filtra fonti per tema">
+        <span class="filter-label" data-i18n="source_filter_label">Tema:</span>
+        <div id="source-filters" style="display:flex; flex-wrap:wrap; gap:var(--space-sm);"></div>
+      </div>
+
+      <div class="sources-grid" id="sources-grid"></div>
+
+      <div class="gh-pages-note">
+        <div>
+          <h3 data-i18n="gh_title">Pubblicazione Statica e Riutilizzo (GitHub Pages)</h3>
+          <p data-i18n="gh_desc">Questo documento è strutturato come file HTML autonomo privo di dipendenze server: può essere pubblicato direttamente come index.html su GitHub Pages o distribuito come carta interna della propria Comunità di Pratica.</p>
+        </div>
+        <button type="button" class="btn btn-secondary" onclick="downloadBibliographyTxt()" data-i18n="btn_dl_bib">Esporta Bibliografia (.txt)</button>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div data-i18n="footer_left">Manifesto del Manager Potenziato da IA &amp; Framework delle 8 Dimensioni — Edizione 2026</div>
+      <div data-i18n="footer_right">Documento bilingue IT/EN basato su evidenze scientifiche su AI-Augmented HRM, Algorithmic Management e Leadership Aumentata.</div>
+    </div>
+  </footer>
+
+  <api-shim></api-shim>
+  <script>
+    const CHART_COLORS = {
+      primary: '',
+      primaryFill: '',
+      secondary: '',
+      tertiary: '',
+      context: ''
+    };
+
+    function readCssTokens() {
+      const styles = getComputedStyle(document.documentElement);
+      CHART_COLORS.primary = styles.getPropertyValue('--data-1').trim();
+      CHART_COLORS.primaryFill = styles.getPropertyValue('--data-1-fill').trim();
+      CHART_COLORS.secondary = styles.getPropertyValue('--data-2').trim();
+      CHART_COLORS.tertiary = styles.getPropertyValue('--data-3').trim();
+      CHART_COLORS.context = styles.getPropertyValue('--data-context').trim();
+    }
+
+    const I18N_UI = {
+      it: {
+        page_title: `Manifesto del Manager Potenziato da IA & Framework delle 8 Dimensioni`,
+        nav_manifesto: `Il Manifesto`,
+        nav_dimensions: `8 Dimensioni`,
+        nav_matrix: `Matrice dei Valori`,
+        nav_community: `Comunità di Pratica`,
+        nav_sources: `Fonti Scientifiche`,
+        hero_kicker: `Carta Istituzionale & Modello Operativo — Edizione Bilingue 2026`,
+        hero_title_html: `Manifesto del Manager <em>Potenziato da IA</em> e Framework delle 8 Dimensioni`,
+        hero_lede: `Dalla razionalizzazione algoritmica alla leadership aumentata: una sintesi operativa di nove studi internazionali su HRM, intelligenza collaborativa, governance etica e controllo umano significativo.`,
+        hero_cta_sign: `Sottoscrivi il Manifesto`,
+        hero_cta_explore: `Esplora le 8 Dimensioni`,
+        hero_cta_download: `Scarica Testo (.txt)`,
+        sec1_kicker: `01 — Presentazione del Manifesto`,
+        sec1_title: `Perché l'automazione da sola non genera leadership aumentata`,
+        sec1_intro: `Le evidenze empiriche mostrano un divario netto tra la retorica sull'intelligenza artificiale e la pratica aziendale: senza governance intenzionale, l'IA viene ridotta a strumento di tagli e controllo, erodendo autonomia e fiducia.`,
+        manifesto_p1: `Nelle organizzazioni post-digitali, la domanda centrale per chi guida persone e processi non è se adottare l'intelligenza artificiale, ma con quale architettura sociotecnica integrarla. Gli studi sul campo rivelano che l'adozione aziendale resta spesso ancorata a logiche di efficienza a breve termine e razionalizzazione dei costi, mentre il potenziale predittivo e formativo viene lasciato in secondo piano.`,
+        manifesto_p2: `Eppure, quando l'IA assorbe le attività ripetitive, amministrative e di sintesi documentale, emerge uno spazio decisivo per il management: liberare tempo e attenzione cognitiva per l'ascolto, il coaching, l'allineamento strategico e la cura delle relazioni. Il Manager Potenziato da IA non compete con la macchina sul calcolo né abdica al cosiddetto effetto «scatola nera».`,
+        manifesto_quote: `«L'IA potenzia autenticamente il lavoro solo quando il flusso riprogettato crea valore netto durevole, preserva il controllo umano significativo, garantisce responsabilità e rimedio e sostiene percorsi concreti di apprendimento, carriera e senso.»`,
+        manifesto_quote_cite: `Sintesi del framework CIVIC-AI sulla collaborazione uomo–agente (Wu, Ziems, Kan & Yang, 2026)`,
+        manifesto_p3: `Questo Manifesto formalizza sei impegni etici e manageriali e li traduce in otto dimensioni operative verificabili. È pensato come carta pubblica e strumento di lavoro per dirigenti, HR leader, rappresentanze dei lavoratori e comunità di pratica impegnate a governare la transizione algoritmica con rigore umano.`,
+        clauses_heading: `I Sei Impegni Fondativi del Manifesto`,
+        sec2_kicker: `02 — Architettura Operativa`,
+        sec2_title: `Il Framework delle 8 Dimensioni del Manager Potenziato da IA`,
+        sec2_intro: `Seleziona ciascuna dimensione per esaminarne l'evidenza scientifica, i rischi organizzativi e gli indicatori di controllo; utilizza il profilo radar interattivo per simulare la maturità del tuo team.`,
+        radar_title: `Profilo di Maturità sulle 8 Dimensioni`,
+        radar_subtitle: `Confronta scenari empirici o regola i cursori da 1 a 5 per valutare l'equilibrio sociotecnico della tua organizzazione.`,
+        radar_avg_label: `Indice Medio di Maturità`,
+        sec3_kicker: `03 — Matrice dei Valori`,
+        sec3_title: `La Matrice dei Valori della Leadership Aumentata`,
+        sec3_intro: `La leadership aumentata opera in una zona di equilibrio sociotecnico tra gli imperativi di sistema (standardizzazione, velocità, controllo) e i fini umani (autonomia, equità, fiducia). Filtra gli assi per ambito di responsabilità.`,
+        filter_label: `Ambito:`,
+        col_axis: `Asse di Valore & Ambito`,
+        col_equilibrium: `Valore Aumentato (Equilibrio)`,
+        col_technocratic: `Deriva Tecnocratica (Senza Mediazione)`,
+        col_traditional: `Limite Tradizionale (Solo Intuizione)`,
+        col_governance: `Presidio & Metrica Indicativa`,
+        del_ai_title: `Cosa Delegare agli Agenti IA`,
+        del_ai_desc: `Attività in cui i guadagni di efficienza sono scalabili, le azioni restano reversibili e gli eventuali errori risultano facilmente ispezionabili: sintesi documentale, trascrizione, previsione probabilistica, rilevazione di anomalie.`,
+        del_human_title: `Cosa Trattenere nell'Autorità Umana`,
+        del_human_desc: `Decisioni che definiscono finalità, validità dei criteri, interpretazione del contesto culturale e impatti consequenziali su assunzioni, promozioni, sanzioni e sviluppo delle persone.`,
+        sec4_kicker: `04 — Adesione & Comunità di Pratica`,
+        sec4_title: `Sottoscrivi il Manifesto e unisciti alla Comunità di Pratica`,
+        sec4_intro: `Registra la tua sottoscrizione per generare un attestato nominale scaricabile e contribuire al registro locale delle adesioni alla Comunità di Pratica sulla Leadership Aumentata.`,
+        form_heading: `Modulo di Sottoscrizione`,
+        form_intro: `I dati inseriti vengono salvati esclusivamente nel tuo spazio applicativo locale per generare il tuo attestato ed esportare il registro in formato CSV o testo.`,
+        lbl_name: `Nome e Cognome *`,
+        err_name: `Inserisci nome e cognome (almeno 2 caratteri).`,
+        lbl_role: `Ruolo Organizzativo *`,
+        lbl_org: `Organizzazione / Settore`,
+        lbl_country: `Paese`,
+        lbl_priority: `Dimensione Prioritaria (D1–D8)`,
+        lbl_maturity: `Stadio di Maturità Attuale`,
+        lbl_note: `Impegno Concreto o Caso d'Uso (opzionale)`,
+        lbl_chk_manifesto: `Sottoscrivo i sei impegni del Manifesto del Manager Potenziato da IA e il principio del controllo umano significativo.`,
+        err_manifesto: `È necessario accettare i principi del Manifesto per procedere.`,
+        lbl_chk_cop: `Aderisco alla Comunità di Pratica (CoP) per il confronto su metriche, governance etica e progettazione del lavoro.`,
+        btn_submit_pledge: `Registra Sottoscrizione`,
+        cert_kicker: `Attestato di Sottoscrizione`,
+        btn_dl_cert: `Scarica Attestato (.txt)`,
+        reg_title: `Registro Locale Firmatari & CoP`,
+        btn_export_csv: `Esporta CSV`,
+        btn_clear_reg: `Azzera Registro`,
+        btn_clear_confirm: `Conferma Azzeramento`,
+        sec5_kicker: `05 — Base Scientifica & Risorse`,
+        sec5_title: `Fonti Scientifiche, Studi Empirici e Architettura Aperta`,
+        sec5_intro: `Ogni principio del Manifesto e ciascuna delle otto dimensioni poggia sulla letteratura accademica internazionale, sulle indagini empiriche europee e sulle linee guida regolatorie citate in questa sezione.`,
+        source_filter_label: `Tema:`,
+        gh_title: `Pubblicazione Statica e Riutilizzo (GitHub Pages)`,
+        gh_desc: `Questo documento è strutturato come file HTML autonomo privo di dipendenze server: può essere pubblicato direttamente come index.html su GitHub Pages o distribuito come carta interna della propria Comunità di Pratica.`,
+        btn_dl_bib: `Esporta Bibliografia (.txt)`,
+        footer_left: `Manifesto del Manager Potenziato da IA & Framework delle 8 Dimensioni — Edizione 2026`,
+        footer_right: `Documento bilingue IT/EN basato su evidenze scientifiche su AI-Augmented HRM, Algorithmic Management e Leadership Aumentata.`,
+        lbl_evidence: `Evidenza & Rischio`,
+        lbl_practice: `Pratica del Manager`,
+        lbl_condition: `Condizione & Metrica`,
+        radar_dataset_label: `Profilo Attuale`,
+        radar_target_label: `Soglia Aumentata (4.0)`,
+        empty_title: `Nessuna sottoscrizione registrata in questa sessione.`,
+        empty_desc: `Compila il modulo qui accanto per generare il tuo attestato nominale ed entrare nel registro della Comunità di Pratica.`,
+        msg_form_err: `Verifica i campi evidenziati prima di inviare la sottoscrizione.`,
+        msg_form_ok: `Sottoscrizione registrata con successo. Il tuo attestato è pronto qui sotto.`,
+        msg_csv_empty: `Il registro è vuoto: aggiungi almeno una sottoscrizione prima di esportare il CSV.`,
+        msg_reg_cleared: `Registro locale azzerato.`,
+        badge_cop: `Membro CoP`,
+        badge_manifesto: `Firmatario Manifesto`,
+        count_singular: `adesione`,
+        count_plural: `adesioni`
+      },
+      en: {
+        page_title: `AI-Augmented Manager Manifesto & 8-Dimension Framework`,
+        nav_manifesto: `Manifesto`,
+        nav_dimensions: `8 Dimensions`,
+        nav_matrix: `Values Matrix`,
+        nav_community: `Community of Practice`,
+        nav_sources: `Scientific Sources`,
+        hero_kicker: `Institutional Charter & Operating Model — Bilingual Edition 2026`,
+        hero_title_html: `Manifesto of the <em>AI-Augmented Manager</em> and the 8-Dimension Framework`,
+        hero_lede: `From algorithmic rationalization to augmented leadership: an operational synthesis of nine international studies on HRM, collaborative intelligence, ethical governance, and meaningful human control.`,
+        hero_cta_sign: `Sign the Manifesto`,
+        hero_cta_explore: `Explore the 8 Dimensions`,
+        hero_cta_download: `Download Text (.txt)`,
+        sec1_kicker: `01 — Presenting the Manifesto`,
+        sec1_title: `Why automation alone does not create augmented leadership`,
+        sec1_intro: `Empirical evidence reveals a sharp gap between AI rhetoric and corporate practice: without deliberate governance, AI is reduced to cost-cutting and surveillance, eroding autonomy and trust.`,
+        manifesto_p1: `In post-digital organizations, the defining question for leaders of people and workflows is not whether to adopt artificial intelligence, but under which sociotechnical architecture to integrate it. Field research shows that corporate adoption frequently remains tied to short-term efficiency and rationalization, leaving predictive and developmental potential secondary.`,
+        manifesto_p2: `Yet when AI absorbs repetitive administrative tasks and document synthesis, a pivotal space opens for management: reclaiming time and cognitive focus for coaching, listening, strategic alignment, and human relationships. The AI-Augmented Manager neither competes with machines on computation nor abdicates judgment to an opaque "black box."`,
+        manifesto_quote: `"AI genuinely augments work when the redesigned workflow creates durable net value, preserves meaningful human control, includes clear accountability and recovery procedures, and sustains viable pathways for learning, progression, and purpose."`,
+        manifesto_quote_cite: `Synthesis of the CIVIC-AI human-agent collaboration framework (Wu, Ziems, Kan & Yang, 2026)`,
+        manifesto_p3: `This Manifesto formalizes six ethical and managerial commitments and translates them into eight verifiable operational dimensions. It serves as a public charter and working instrument for executives, HR leaders, employee representatives, and communities of practice steering algorithmic transition with human rigor.`,
+        clauses_heading: `The Six Founding Commitments of the Manifesto`,
+        sec2_kicker: `02 — Operating Architecture`,
+        sec2_title: `The 8-Dimension Framework of the AI-Augmented Manager`,
+        sec2_intro: `Select any dimension to inspect its scientific evidence, organizational risks, and control metrics; use the interactive radar profile to model your team's maturity.`,
+        radar_title: `8-Dimension Maturity Profile`,
+        radar_subtitle: `Compare empirical scenarios or adjust sliders from 1 to 5 to evaluate your organization's sociotechnical balance.`,
+        radar_avg_label: `Average Maturity Index`,
+        sec3_kicker: `03 — Values Matrix`,
+        sec3_title: `The Augmented Leadership Values Matrix`,
+        sec3_intro: `Augmented leadership operates in a sociotechnical balance zone between system imperatives (standardization, speed, control) and human goals (autonomy, fairness, trust). Filter axes by area of responsibility.`,
+        filter_label: `Domain:`,
+        col_axis: `Value Axis & Domain`,
+        col_equilibrium: `Augmented Value (Balance)`,
+        col_technocratic: `Technocratic Drift (Unmediated)`,
+        col_traditional: `Traditional Limit (Intuition Only)`,
+        col_governance: `Safeguard & Indicative Metric`,
+        del_ai_title: `What to Delegate to AI Agents`,
+        del_ai_desc: `Tasks where efficiency gains are scalable, actions remain reversible, and errors stay inspectable: document synthesis, transcription, probabilistic forecasting, and anomaly detection.`,
+        del_human_title: `What to Retain Under Human Authority`,
+        del_human_desc: `Decisions that set goals, determine criteria validity, interpret cultural context, and carry consequential impact on hiring, promotions, discipline, and people development.`,
+        sec4_kicker: `04 — Endorsement & Community of Practice`,
+        sec4_title: `Sign the Manifesto and join the Community of Practice`,
+        sec4_intro: `Record your endorsement to generate a downloadable named pledge certificate and contribute to your local Community of Practice registry on Augmented Leadership.`,
+        form_heading: `Endorsement Form`,
+        form_intro: `Your entries are stored solely in your local application workspace to generate your certificate and export the registry as CSV or plain text.`,
+        lbl_name: `Full Name *`,
+        err_name: `Please enter your full name (at least 2 characters).`,
+        lbl_role: `Organizational Role *`,
+        lbl_org: `Organization / Sector`,
+        lbl_country: `Country`,
+        lbl_priority: `Priority Dimension (D1–D8)`,
+        lbl_maturity: `Current Maturity Stage`,
+        lbl_note: `Concrete Commitment or Use Case (optional)`,
+        lbl_chk_manifesto: `I endorse the six commitments of the AI-Augmented Manager Manifesto and the principle of meaningful human control.`,
+        err_manifesto: `You must accept the Manifesto principles to proceed.`,
+        lbl_chk_cop: `I wish to join the Community of Practice (CoP) to exchange metrics, ethical governance, and work redesign practices.`,
+        btn_submit_pledge: `Record Endorsement`,
+        cert_kicker: `Endorsement Certificate`,
+        btn_dl_cert: `Download Certificate (.txt)`,
+        reg_title: `Local Signatories & CoP Registry`,
+        btn_export_csv: `Export CSV`,
+        btn_clear_reg: `Reset Registry`,
+        btn_clear_confirm: `Confirm Reset`,
+        sec5_kicker: `05 — Scientific Foundation & Resources`,
+        sec5_title: `Scientific Sources, Empirical Studies, and Open Architecture`,
+        sec5_intro: `Every Manifesto commitment and each of the eight dimensions is grounded in international academic research, European empirical surveys, and regulatory frameworks detailed below.`,
+        source_filter_label: `Theme:`,
+        gh_title: `Static Publishing & Reuse (GitHub Pages)`,
+        gh_desc: `This document is built as a self-contained static HTML file with zero server dependencies: publish it directly as index.html on GitHub Pages or share it as an internal Community of Practice charter.`,
+        btn_dl_bib: `Export Bibliography (.txt)`,
+        footer_left: `AI-Augmented Manager Manifesto & 8-Dimension Framework — 2026 Edition`,
+        footer_right: `Bilingual IT/EN publication grounded in research on AI-Augmented HRM, Algorithmic Management, and Augmented Leadership.`,
+        lbl_evidence: `Evidence & Risk`,
+        lbl_practice: `Manager Practice`,
+        lbl_condition: `Condition & Metric`,
+        radar_dataset_label: `Current Profile`,
+        radar_target_label: `Augmented Threshold (4.0)`,
+        empty_title: `No endorsements recorded in this session yet.`,
+        empty_desc: `Complete the form alongside to generate your named certificate and join the Community of Practice registry.`,
+        msg_form_err: `Please review the highlighted fields before submitting.`,
+        msg_form_ok: `Endorsement recorded successfully. Your certificate is ready below.`,
+        msg_csv_empty: `The registry is empty: record at least one endorsement before exporting CSV.`,
+        msg_reg_cleared: `Local registry cleared.`,
+        badge_cop: `CoP Member`,
+        badge_manifesto: `Manifesto Signatory`,
+        count_singular: `endorsement`,
+        count_plural: `endorsements`
+      }
+    };
+
+    const KPIS = [
+      {
+        value: `410`,
+        label: { it: `Manager HR intervistati`, en: `HR managers surveyed` },
+        delta: { it: `183 usano IA informalmente; oltre 20% senza strumenti ufficiali`, en: `183 use AI informally; >20% lack official tools` },
+        source: { it: `Kalff & Simbeck (2026), Germania`, en: `Kalff & Simbeck (2026), Germany` }
+      },
+      {
+        value: `67%`,
+        label: { it: `Resistenza organizzativa`, en: `Organizational resistance` },
+        delta: { it: `Principale barriera all'adozione per timori di sostituzione e opacità`, en: `Top adoption barrier driven by replacement fears and opacity` },
+        source: { it: `Sintesi 72 studi e-commerce (2024)`, en: `72-study synthesis (2024)` }
+      },
+      {
+        value: `700`,
+        label: { it: `Dirigenti C-Suite in 14 paesi`, en: `C-Suite leaders across 14 nations` },
+        delta: { it: `Quasi la metà sta ancora definendo la governance IA`, en: `Nearly half still defining AI governance frameworks` },
+        source: { it: `Studio BearingPoint (2024)`, en: `BearingPoint Study (2024)` }
+      },
+      {
+        value: `6 + 8`,
+        label: { it: `Impegni & Dimensioni`, en: `Commitments & Dimensions` },
+        delta: { it: `6 condizioni di aumento genuino tradotte in 8 assi operativi`, en: `6 genuine augmentation conditions mapped to 8 operating axes` },
+        source: { it: `Wu et al. (2026); Burcea (2025); Konjen (2025)`, en: `Wu et al. (2026); Burcea (2025); Konjen (2025)` }
+      }
+    ];
+
+    const CLAUSES = [
+      {
+        num: `01`,
+        title: { it: `Primato del giudizio umano contestuale`, en: `Primacy of contextual human judgment` },
+        desc: { it: `Gli algoritmi offrono sintesi, previsione probabilistica e riduzione dei bias cognitivi, ma obiettivi, interpretazione culturale e responsabilità finale restano umani.`, en: `Algorithms supply synthesis, probabilistic forecasting, and debiasing, while goal-setting, cultural interpretation, and final accountability remain human.` }
+      },
+      {
+        num: `02`,
+        title: { it: `Riprogettazione del lavoro, non erosione dei percorsi`, en: `Job redesign over career erosion` },
+        desc: { it: `L'automazione deve liberare risorse per attività relazionali e strategiche senza eliminare i ruoli di ingresso né relegare le persone a compiti residuali.`, en: `Automation must free capacity for relational and strategic work without hollowing out junior entry pathways or relegating humans to residual chores.` }
+      },
+      {
+        num: `03`,
+        title: { it: `Trasparenza procedurale contro la «scatola nera»`, en: `Procedural transparency against the "black box"` },
+        desc: { it: `Ogni sistema impiegato in valutazione, selezione o pianificazione deve dichiarare scopi, limiti, fonti dei dati e logica esplicativa comprensibile.`, en: `Every system used in evaluation, hiring, or scheduling must disclose its purpose, limitations, data lineage, and intelligible explanation logic.` }
+      },
+      {
+        num: `04`,
+        title: { it: `Co-determinazione, audit e diritto di appello`, en: `Co-determination, audits, and right of appeal` },
+        desc: { it: `La governance dell'IA richiede comitati interfunzionali, coinvolgimento delle rappresentanze dei lavoratori, audit sui bias e procedure reali di contestazione.`, en: `AI governance requires cross-functional oversight, worker representation, bias audits, and formal contestability and appeal workflows.` }
+      },
+      {
+        num: `05`,
+        title: { it: `Competenze duali e apprendimento profondo`, en: `Dual competencies and deepening learning` },
+        desc: { it: `Il manager sviluppa alfabetizzazione ai dati, pensiero computazionale, intelligenza contestuale ed etica dei dati, proteggendo l'apprendimento critico dei team.`, en: `Managers build data literacy, computational thinking, contextual intelligence, and data ethics while safeguarding deep domain learning across teams.` }
+      },
+      {
+        num: `06`,
+        title: { it: `Efficacia e benessere oltre l'efficienza cieca`, en: `Effectiveness and well-being beyond blind efficiency` },
+        desc: { it: `Il successo dell'IA si misura su valore netto durevole, fiducia organizzativa, sicurezza psicologica e sostenibilità dei carichi di lavoro.`, en: `AI success is measured by durable net value, organizational trust, psychological safety, and sustainable workload well-being.` }
+      }
+    ];
+
+    const DIMENSIONS = [
+      {
+        id: `D1`,
+        short: { it: `Decisione Ibrida`, en: `Hybrid Decision` },
+        title: { it: `D1. Dal Dato alla Decisione Contestuale`, en: `D1. From Data to Contextual Decision-Making` },
+        shift: { it: `Da opinione gerarchica (HiPPO) o automazione cieca → Giudizio ibrido e debiasing`, en: `From HiPPO assertion or blind automation → Hybrid judgment & debiasing` },
+        domain: { it: `Strategia & Decisione`, en: `Strategy & Decision` },
+        evidence: { it: `L'IA eccelle in sintesi, scenari probabilistici, monitoraggio e rilevazione di evidenze disconfermanti, ma l'eccesso di affidamento genera «automation bias» e paralisi da dashboard (Burcea, 2025; Executive Decision-Making).`, en: `AI excels at synthesis, probabilistic forecasting, monitoring, and surfacing disconfirming evidence, yet over-reliance causes automation bias and dashboard paralysis (Burcea, 2025; Executive Decision-Making).` },
+        practice: { it: `Usare l'IA come interlocutore critico per stress-testare le ipotesi prima di decidere, mantenendo esplicita la distinzione tra probabilità statistica e scelta di valore.`, en: `Use AI as a critical sparring partner to stress-test assumptions before committing resources, keeping statistical probability distinct from value choices.` },
+        metric: { it: `Qualità della decisione verificata ex post + tasso di revisione umana consapevole`, en: `Post-decision quality review + rate of active human judgment override` }
+      },
+      {
+        id: `D2`,
+        short: { it: `Job Redesign`, en: `Job Redesign` },
+        title: { it: `D2. Riprogettazione del Lavoro & Valore Netto Durevole`, en: `D2. Work Redesign & Durable Net Value` },
+        shift: { it: `Da tagli di organico e compiti frammentati → Riprogettazione dei ruoli e percorsi junior`, en: `From headcount cuts & fragmented tasks → Proactive job redesign & career paths` },
+        domain: { it: `Workflow & Competenze`, en: `Workflow & Skills` },
+        evidence: { it: `Nelle aziende tedesche i chatbot e le sintesi automatiche eliminano attività clericali, ma spesso guidati da sola razionalizzazione; senza riprogettazione si distruggono i punti di ingresso per i giovani (Kalff & Simbeck, 2026; Wu et al., 2026).`, en: `Chatbots and automated summaries eliminate clerical work, yet rationalization-only rollouts risk erasing entry-level roles and shifting hidden review burdens onto staff (Kalff & Simbeck, 2026; Wu et al., 2026).` },
+        practice: { it: `Contabilizzare sempre i costi nascosti di verifica e recupero errori («Layer 1» CIVIC-AI) e reinvestire il tempo liberato in mentoring, sviluppo e relazioni con le persone.`, en: `Account for hidden verification and error-recovery burdens (CIVIC-AI Layer 1) and reinvest reclaimed time into mentoring, retention, and relational work.` },
+        metric: { it: `Valore netto multi-stakeholder + preservazione dei percorsi di progressione junior`, en: `Multi-stakeholder net value + preservation of junior career pathways` }
+      },
+      {
+        id: `D3`,
+        short: { it: `Controllo Umano`, en: `Human Control` },
+        title: { it: `D3. Autonomia e Controllo Umano Significativo`, en: `D3. Autonomy and Meaningful Human Control` },
+        shift: { it: `Da micro-gestione algoritmica e rigidità dei KPI → Latitudine decisionale e discrezionalità`, en: `From algorithmic micromanagement & tight KPIs → Decision latitude & agency` },
+        domain: { it: `Workflow & Competenze`, en: `Workflow & Skills` },
+        evidence: { it: `La gestione algoritmica riduce la percezione di controllo, comprime creatività e collaborazione e trasforma le metriche in «taylorismo digitale» quando mancano margini di deviazione (Konjen, 2025).`, en: `Algorithmic management narrows perceived control, dampens creativity and collaboration, and turns metrics into digital Taylorism when workers cannot deviate (Konjen, 2025).` },
+        practice: { it: `Garantire che chi usa o subisce un sistema abbia tempo, competenze e autorità reale per individuare errori e discostarsi dalle raccomandazioni automatiche.`, en: `Ensure practitioners retain competence, time, information, and real authority to detect errors and override algorithmic recommendations.` },
+        metric: { it: `Autonomy Index (latitudine su come, quando e con quali strumenti operare)`, en: `Autonomy Index (discretion over how, when, and with which tools work is performed)` }
+      },
+      {
+        id: `D4`,
+        short: { it: `Trasparenza`, en: `Transparency` },
+        title: { it: `D4. Trasparenza Procedurale e Spiegabilità`, en: `D4. Procedural Transparency and Explainability` },
+        shift: { it: `Da punteggi opachi e uso ombra dell'IA → Livelli di spiegazione e comunicazione aperta`, en: `From black-box scoring & shadow AI → Explanation layers & open disclosure` },
+        domain: { it: `Governance & Etica`, en: `Governance & Ethics` },
+        evidence: { it: `183 manager HR su 410 usano IA generativa informalmente al di fuori delle policy; intanto l'opacità algoritmica alimenta timori di sorveglianza e sfiducia (Kalff & Simbeck, 2026; Konjen, 2025).`, en: `183 of 410 HR managers use generative AI informally outside company policy, while opaque scoring fuels surveillance fears and disengagement (Kalff & Simbeck, 2026; Konjen, 2025).` },
+        practice: { it: `Integrare livelli di spiegabilità comprensibili nelle interfacce, dichiarare sempre quando e perché un modello supporta una decisione e sostituire i divieti astratti con linee guida chiare.`, en: `Embed intelligible explanation layers in workflows, communicate openly when and why AI informs a decision, and replace blanket bans with clear usage policies.` },
+        metric: { it: `Clarity Score + Communication Index (comprensione dei criteri da parte dei team)`, en: `Clarity Score + Communication Index (workforce understanding of criteria)` }
+      },
+      {
+        id: `D5`,
+        short: { it: `Governance Etica`, en: `Ethical Governance` },
+        title: { it: `D5. Governance Etica, Co-determinazione e Appello`, en: `D5. Ethical Governance, Co-Determination & Appeal` },
+        shift: { it: `Da conformità formale o esternalizzazione → Audit sui bias, partecipazione e rimedio`, en: `From check-the-box compliance → Bias audits, participation & appeal` },
+        domain: { it: `Governance & Etica`, en: `Governance & Ethics` },
+        evidence: { it: `L'AI Act UE (Art. 35) classifica screening e valutazione come alto rischio; il modello tedesco BetrVG §87 assegna ai consigli di fabbrica poteri di co-determinazione essenziali contro i bias di training (Kalff & Simbeck, 2026; BearingPoint, 2024).`, en: `EU AI Act Art. 35 classifies hiring and performance AI as high-risk; Germany's BetrVG §87 co-determination demonstrates how worker participation counters biased datasets (Kalff & Simbeck, 2026; BearingPoint, 2024).` },
+        practice: { it: `Istituire un comitato interfunzionale di supervisione, condurre audit periodici su dati storici e garantire un canale formale di appello per contestare gli esiti algoritmici.`, en: `Establish cross-functional AI oversight committees, run periodic bias audits on historical data, and maintain a formal appeal workflow for contested decisions.` },
+        metric: { it: `Participation Rate + Reversal Rate (tasso di revisione su ricorso)`, en: `Participation Rate + Reversal Rate (outcomes corrected via appeal)` }
+      },
+      {
+        id: `D6`,
+        short: { it: `Fiducia Calibrata`, en: `Calibrated Trust` },
+        title: { it: `D6. Fiducia Calibrata e Sicurezza Psicologica`, en: `D6. Calibrated Trust and Psychological Safety` },
+        shift: { it: `Da resistenza (67%) o fiducia cieca → Fiducia calibrata e confronto basato su evidenze`, en: `From resistance (67%) or blind trust → Calibrated trust & evidence culture` },
+        domain: { it: `Persone & Cultura`, en: `People & Culture` },
+        evidence: { it: `Sia l'eccesso di fiducia («overtrust») sia il rifiuto difensivo («undertrust») compromettono la collaborazione; nessuna tecnologia ripara una cultura gerarchica chiusa (Lee & See via WASR; Executive Decision-Making).`, en: `Both overtrust (blind reliance) and undertrust (defensive rejection) undermine collaboration; no software purchase repairs a closed, fearful culture (WASR; Executive Decision-Making).` },
+        practice: { it: `Modellare la sicurezza psicologica chiedendo «cosa dicono i dati?» prima di imporre la propria opinione e coinvolgendo i team fin dai progetti pilota a rapido valore visibile.`, en: `Model psychological safety by asking "what does the evidence say?" before asserting authority, and build credibility through participatory quick-win pilots.` },
+        metric: { it: `Trust Index + adozione volontaria e informata degli strumenti`, en: `Trust Index + voluntary, informed tool adoption across teams` }
+      },
+      {
+        id: `D7`,
+        short: { it: `Competenze Duali`, en: `Dual Literacy` },
+        title: { it: `D7. Competenze Ibride, AI Literacy e Apprendimento`, en: `D7. Hybrid Competencies, AI Literacy & Learning` },
+        shift: { it: `Da silos tra analisti e manager HR → Profili ibridi e sviluppo continuo del giudizio`, en: `From data-vs-HR silos → Boundary-spanning literacy & deep learning` },
+        domain: { it: `Workflow & Competenze`, en: `Workflow & Skills` },
+        evidence: { it: `La mancanza di alfabetizzazione tecnica genera dipendenza o uso improprio; occorrono quattro competenze: data literacy, pensiero computazionale, intelligenza contestuale ed etica dei dati (Brynjolfsson & McAfee via Review 2024; Kalff & Simbeck, 2026).`, en: `Limited AI literacy breeds dependency or misuse; managers need four core capabilities: data literacy, computational thinking, contextual intelligence, and data ethics (Moroccan Review, 2024; Kalff & Simbeck, 2026).` },
+        practice: { it: `Costruire team misti tra funzioni di business, HR e data science, evitando che l'automazione privi i professionisti dell'occasione di maturare esperienza sul campo.`, en: `Form cross-functional teams bridging business, HR, and data science while ensuring AI workflows preserve hands-on domain learning opportunities.` },
+        metric: { it: `Ore di upskilling duale + ritenzione delle competenze di dominio core`, en: `Dual upskilling hours + retention of core domain mastery` }
+      },
+      {
+        id: `D8`,
+        short: { it: `Senso & Benessere`, en: `Purpose & Well-being` },
+        title: { it: `D8. Collaborazione Uomo–Agente, Benessere e Senso`, en: `D8. Human–Agent Collaboration, Well-Being & Purpose` },
+        shift: { it: `Da ore lavorate e accelerazione → Efficacia, reti collaborative e qualità della vita`, en: `From hours-worked & speed → Effectiveness, human-agent teams & well-being` },
+        domain: { it: `Persone & Cultura`, en: `People & Culture` },
+        evidence: { it: `Le metriche tradizionali basate sulle ore non catturano il contributo creativo ed empatico; l'eccesso di spinta sull'efficienza genera burnout e turnover (IFTF, 2025; Konjen, 2025; WASR).`, en: `Time-based metrics miss creative and empathetic contributions, while efficiency-only pressure drives burnout and turnover (IFTF, 2025; Konjen, 2025; WASR).` },
+        practice: { it: `Riformare la valutazione premiando qualità del giudizio, collaborazione tra pari e uso responsabile dell'IA, adottando regole flessibili («bounce ropes») che si adattano al contesto.`, en: `Evolve performance reviews to value judgment quality, peer collaboration, and responsible AI stewardship, using adaptable "bounce-rope" governance.` },
+        metric: { it: `Collaboration Index + indici di benessere e ritenzione dei talenti`, en: `Collaboration Index + employee well-being and talent retention` }
+      }
+    ];
+
+    const PRESETS = [
+      {
+        id: `silos`,
+        label: { it: `PMI Tradizionale / Silos`, en: `Traditional SME / Silos` },
+        values: [2, 2, 3, 2, 2, 2, 1, 3]
+      },
+      {
+        id: `informal`,
+        label: { it: `Adozione IA Informale`, en: `Informal Shadow AI` },
+        values: [3, 2, 3, 1, 1, 2, 2, 3]
+      },
+      {
+        id: `rational`,
+        label: { it: `Efficienza Tecnocratica`, en: `Technocratic Efficiency` },
+        values: [4, 2, 1, 2, 2, 2, 3, 1]
+      },
+      {
+        id: `augmented`,
+        label: { it: `Organizzazione Aumentata`, en: `Augmented Organization` },
+        values: [5, 4, 4, 5, 5, 4, 4, 5]
+      }
+    ];
+
+    const MATRIX_ROWS = [
+      {
+        id: `M1`,
+        cat: `strategy`,
+        catLabel: { it: `Strategia & Decisione`, en: `Strategy & Decision` },
+        axis: { it: `Logica Decisionale`, en: `Decision Logic` },
+        equilibrium: { it: `Sintesi algoritmica + contesto ed etica umana (Debiasing)`, en: `Algorithmic synthesis + human context & ethics (Debiasing)` },
+        technocratic: { it: `Automation bias: deferenza passiva al punteggio della macchina`, en: `Automation bias: passive deference to machine outputs` },
+        traditional: { it: `Effetto HiPPO: prevale l'opinione del grado gerarchico più alto`, en: `HiPPO effect: highest-paid opinion overrides evidence` },
+        governance: { it: `Revisione delle evidenze disconfermanti`, en: `Disconfirming evidence review` },
+        metric: `Decision Quality Audit`
+      },
+      {
+        id: `M2`,
+        cat: `workflow`,
+        catLabel: { it: `Workflow & Competenze`, en: `Workflow & Skills` },
+        axis: { it: `Finalità dell'Automazione`, en: `Purpose of Automation` },
+        equilibrium: { it: `Valore netto durevole & riprogettazione dei ruoli verso compiti umani`, en: `Durable net value & proactive job redesign toward human work` },
+        technocratic: { it: `Razionalizzazione pura: tagli di organico e carico nascosto di verifica`, en: `Pure rationalization: headcount cuts & hidden review burdens` },
+        traditional: { it: `Sovraccarico burocratico su attività ripetitive a basso valore`, en: `Manual clerical overload on low-value repetitive tasks` },
+        governance: { it: `Bilancio carichi + tutela percorsi junior`, en: `Workload accounting + junior pathway protection` },
+        metric: `Net Value & Mobility`
+      },
+      {
+        id: `M3`,
+        cat: `workflow`,
+        catLabel: { it: `Workflow & Competenze`, en: `Workflow & Skills` },
+        axis: { it: `Autonomia & Controllo`, en: `Autonomy & Control` },
+        equilibrium: { it: `Controllo umano significativo: autorità reale di validare o deviare`, en: `Meaningful human control: real authority to validate or override` },
+        technocratic: { it: `Taylorismo digitale, sorveglianza continua e KPI rigidi`, en: `Digital Taylorism, pervasive surveillance & rigid metric tightness` },
+        traditional: { it: `Discrezionalità opaca priva di standard condivisi`, en: `Unstructured discretion lacking shared standards` },
+        governance: { it: `Soglie di intervento reversibili e ispezionabili`, en: `Reversible & inspectable agent boundaries` },
+        metric: `Autonomy Index`
+      },
+      {
+        id: `M4`,
+        cat: `governance`,
+        catLabel: { it: `Governance & Etica`, en: `Governance & Ethics` },
+        axis: { it: `Trasparenza dei Sistemi`, en: `System Transparency` },
+        equilibrium: { it: `Livelli di spiegazione chiari e comunicazione aperta sul ruolo dell'IA`, en: `Explanation layers & open communication of AI's role` },
+        technocratic: { it: `«Black box» proprietaria: criteri nascosti a manager e dipendenti`, en: `Proprietary "black box": criteria hidden from teams` },
+        traditional: { it: `Uso informale non dichiarato su dispositivi personali (Shadow AI)`, en: `Undeclared informal use on personal devices (Shadow AI)` },
+        governance: { it: `Schede di trasparenza e tracciabilità audit`, en: `Explainability layers & audit trails` },
+        metric: `Clarity Score`
+      },
+      {
+        id: `M5`,
+        cat: `governance`,
+        catLabel: { it: `Governance & Etica`, en: `Governance & Ethics` },
+        axis: { it: `Equità & Co-determinazione`, en: `Fairness & Co-Determination` },
+        equilibrium: { it: `Progettazione partecipata, audit sui bias e diritto di appello effettivo`, en: `Participatory design, bias audits & effective right of appeal` },
+        technocratic: { it: `Riproduzione di bias storici con falsa aura di oggettività`, en: `Amplifying historical bias under false objectivity` },
+        traditional: { it: `Soggettività non monitorata nei processi di selezione e carriera`, en: `Unmonitored subjective bias in hiring and promotion` },
+        governance: { it: `Comitato etico + coinvolgimento rappresentanze`, en: `Oversight committee + worker council review` },
+        metric: `Reversal & Participation Rate`
+      },
+      {
+        id: `M6`,
+        cat: `culture`,
+        catLabel: { it: `Persone & Cultura`, en: `People & Culture` },
+        axis: { it: `Clima di Fiducia`, en: `Climate of Trust` },
+        equilibrium: { it: `Fiducia calibrata: collaborazione critica con l'IA come «co-worker»`, en: `Calibrated trust: critical collaboration with AI as co-worker` },
+        technocratic: { it: `Disimpegno, resistenza (67%) e percezione di decisioni disumanizzate`, en: `Disengagement, resistance (67%) & perceived dehumanization` },
+        traditional: { it: `Rifiuto difensivo dell'innovazione per paura di sostituzione`, en: `Defensive rejection of tools driven by replacement anxiety` },
+        governance: { it: `Sicurezza psicologica + piloti partecipati`, en: `Psychological safety + participatory pilots` },
+        metric: `Trust Index`
+      },
+      {
+        id: `M7`,
+        cat: `strategy`,
+        catLabel: { it: `Strategia & Decisione`, en: `Strategy & Decision` },
+        axis: { it: `Sviluppo Competenze`, en: `Capability Building` },
+        equilibrium: { it: `Competenze duali (dati + empatia) e apprendimento continuo sul campo`, en: `Dual literacy (data + empathy) & deepening domain learning` },
+        technocratic: { it: `Atrofia delle capacità umane per dipendenza dalle raccomandazioni`, en: `Skill atrophy from chronic dependency on AI outputs` },
+        traditional: { it: `Silos rigidi tra HR/management tradizionale e data science`, en: `Rigid silos between traditional managers and data teams` },
+        governance: { it: `Team misti e programmi di AI literacy`, en: `Cross-functional teams & AI literacy programs` },
+        metric: `Domain & AI Literacy`
+      },
+      {
+        id: `M8`,
+        cat: `culture`,
+        catLabel: { it: `Persone & Cultura`, en: `People & Culture` },
+        axis: { it: `Valutazione & Benessere`, en: `Performance & Well-Being` },
+        equilibrium: { it: `KPI bilanciati con feedback tra pari, collaborazione e sostenibilità`, en: `KPIs paired with peer feedback, collaboration & well-being` },
+        technocratic: { it: `Pressione su velocità e volume che produce burnout e turnover`, en: `Speed-and-volume pressure driving burnout and turnover` },
+        traditional: { it: `Valutazione basata sulle ore presenti anziché sul valore creato`, en: `Hours-worked evaluation blind to collaborative value` },
+        governance: { it: `Regole adattive («bounce ropes») e welfare`, en: `Flexible "bounce-rope" guardrails & well-being` },
+        metric: `Collaboration & Retention`
+      }
+    ];
+
+    const SOURCES = [
+      {
+        id: `S1`,
+        theme: `hrm`,
+        year: `2026`,
+        themeLabel: { it: `HRM & Lavoro`, en: `HRM & Work` },
+        title: { it: `AI-Augmented Human Resource Management? Insights from German companies`, en: `AI-Augmented Human Resource Management? Insights from German companies` },
+        authors: `Yannick Kalff & Katharina Simbeck — HTW Berlin (Progetto TranKI)`,
+        summary: { it: `Indagine mixed-methods (14 interviste, 3 focus group con consulenti di consigli di fabbrica, survey N=410 manager HR). Documenta il divario tra promesse di aumento strategico e uso orientato all'efficienza, l'uso informale (183/410) e il ruolo della co-determinazione (BetrVG §87).`, en: `Mixed-methods study (14 interviews, 3 works-council focus groups, N=410 HR manager survey). Documents the gap between strategic augmentation rhetoric and efficiency-driven adoption, informal AI use (183/410), and co-determination (BetrVG §87).` },
+        ref: `arXiv preprint / Hans Böckler Foundation Grant 2022-797-2`
+      },
+      {
+        id: `S2`,
+        theme: `leadership`,
+        year: `2025`,
+        themeLabel: { it: `Leadership & Decisione`, en: `Leadership & Decision` },
+        title: { it: `Augmented Leadership: Integrating Human Intuition and Machine Intelligence in Post-Digital Organizations`, en: `Augmented Leadership: Integrating Human Intuition and Machine Intelligence in Post-Digital Organizations` },
+        authors: `Alecsandra Andreea Burcea (Scintee) — Bogdan Vodă University`,
+        summary: { it: `Studio esplorativo su come i leader mediano tra output algoritmici e valori culturali nei contesti VUCA. Fornisce l'analisi causa-effetto sul morale e la matrice SWOT della leadership aumentata.`, en: `Exploratory qualitative study on how leaders mediate between algorithmic outputs and cultural values in VUCA contexts. Provides cause-effect mapping and a comprehensive SWOT matrix of augmented leadership.` },
+        ref: `Cluj University Journal. Interdisciplinary: Social Sciences & Humanities, Vol. 3(3-4), DOI: 10.61846/CUJI-SSH.2025.3-4.09`
+      },
+      {
+        id: `S3`,
+        theme: `governance`,
+        year: `2025`,
+        themeLabel: { it: `Governance & Etica`, en: `Governance & Ethics` },
+        title: { it: `Algorithmic Management and the Future of Human Work: Implications for Autonomy, Collaboration, and Innovation`, en: `Algorithmic Management and the Future of Human Work: Implications for Autonomy, Collaboration, and Innovation` },
+        authors: `Huram Konjen — Nykredit, Copenhagen`,
+        summary: { it: `Integrazione interdisciplinare tra HRM, HCI e STS. Introduce i «triangoli congiunti della tensione algoritmica» e una tabella operativa di 8 rischi, sintomi osservabili, risposte di governance e metriche indicative (Clarity, Autonomy, Trust, Reversal Rate).`, en: `Interdisciplinary synthesis across HRM, HCI, and STS. Introduces the Conjoined Triangles of Algorithmic Tension and an operational matrix linking 8 risks to symptoms, governance responses, and indicative metrics.` },
+        ref: `arXiv preprint — Conceptual Integration Paper (HRM / HCI / STS)`
+      },
+      {
+        id: `S4`,
+        theme: `governance`,
+        year: `2026`,
+        themeLabel: { it: `Governance & Etica`, en: `Governance & Ethics` },
+        title: { it: `When Does AI Augment Work? A Workflow-Level Framework for Human-Agent Collaboration`, en: `When Does AI Augment Work? A Workflow-Level Framework for Human-Agent Collaboration` },
+        authors: `Jiaying Wu, Caleb Ziems, Min-Yen Kan, Diyi Yang et al. — CIVIC-AI 2026 (NUS / Stanford)`,
+        summary: { it: `Definisce le 6 condizioni dell'aumento genuino su due livelli: integrità del workflow (valore netto durevole, controllo umano significativo, responsabilità e rimedio) e sviluppo umano longitudinale (apprendimento, percorsi di carriera, scopo).`, en: `Establishes six conditions for genuine AI augmentation across two layers: workflow integrity (durable net value, meaningful human control, accountability/recovery) and longitudinal human development (learning, career pathways, job purpose).` },
+        ref: `CIVIC-AI 2026 Workshop Whitepaper — arXiv preprint`
+      },
+      {
+        id: `S5`,
+        theme: `hrm`,
+        year: `2025`,
+        themeLabel: { it: `HRM & Lavoro`, en: `HRM & Work` },
+        title: { it: `Managing Human AI Collaboration: Strategic HR Approaches in Digital Workplaces`, en: `Managing Human AI Collaboration: Strategic HR Approaches in Digital Workplaces` },
+        authors: `WASR Publication — Systematic Literature Review`,
+        summary: { it: `Concettualizza l'IA come «co-worker» integrando Sociotechnical Systems Theory, Job Characteristics Model e fiducia calibrata. Identifica cinque pilastri HR: job redesign, AI literacy, valutazione evolutiva, governance etica e cultura.`, en: `Frames AI as a workplace "co-worker" by integrating Sociotechnical Systems Theory, Job Design Theory, and calibrated trust. Identifies five HR pillars: job redesign, AI literacy, adaptive performance, ethical governance, and culture.` },
+        ref: `WASR Publication — Strategic HR & Human-AI Collaboration Review`
+      },
+      {
+        id: `S6`,
+        theme: `leadership`,
+        year: `2024`,
+        themeLabel: { it: `Leadership & Decisione`, en: `Leadership & Decision` },
+        title: { it: `From Data-Driven to Augmented Management: AI in E-Commerce Customer Journey Modeling`, en: `From Data-Driven to Augmented Management: AI in E-Commerce Customer Journey Modeling` },
+        authors: `Narrative Review (72 pubblicazioni scientifiche 2019–2024)`,
+        summary: { it: `Distingue quattro dimensioni dell'aumento (cognitiva, decisionale, collaborativa, creativa), rileva il 67% di resistenza organizzativa al cambiamento e propone un modello di maturità a 5 stadi con 8 strategie di mitigazione.`, en: `Maps four dimensions of augmentation (cognitive, decisional, collaborative, creative), documents a 67% organizational resistance rate, and proposes a 5-stage maturity model with 8 mitigation strategies.` },
+        ref: `Narrative Review 2019–2024 (Scopus, Web of Science, Google Scholar)`
+      },
+      {
+        id: `S7`,
+        theme: `leadership`,
+        year: `2024`,
+        themeLabel: { it: `Leadership & Decisione`, en: `Leadership & Decision` },
+        title: { it: `Becoming an augmented organization is a strategic objective and a survival strategy`, en: `Becoming an augmented organization is a strategic objective and a survival strategy` },
+        authors: `BearingPoint & Phronesis Partners (Survey su 700 C-suite in 14 paesi)`,
+        summary: { it: `Indagine globale su grandi organizzazioni (>0,5 mld €) che individua quattro pilastri per la transizione: governance IA interfunzionale, ottimizzazione degli investimenti, empowerment della forza lavoro e costruzione della fiducia.`, en: `Global survey of large enterprises (>€0.5bn revenue) establishing four pillars for transitioning into an augmented organization: cross-functional AI governance, investment optimization, workforce empowerment, and trust.` },
+        ref: `BearingPoint Research Study (Giugno 2024)`
+      },
+      {
+        id: `S8`,
+        theme: `leadership`,
+        year: `2025`,
+        themeLabel: { it: `Leadership & Decisione`, en: `Leadership & Decision` },
+        title: { it: `The Augmented Leader in the GenAI Era & Executive Decision-Making Evolution`, en: `The Augmented Leader in the GenAI Era & Executive Decision-Making Evolution` },
+        authors: `Bob Johansen, Jeremy Kirshbaum, Gabe Cervantes (IFTF) & Executive Briefing`,
+        summary: { it: `Sintesi delle transizioni future-back per i leader nell'era GenAI (dall'efficienza all'efficacia, dai «guardrail» rigidi alle «bounce ropes» flessibili) e dei 4 contributi dell'IA in boardroom: sintesi, previsione, monitoraggio e debiasing.`, en: `Synthesizes future-back leadership shifts in the GenAI era (efficiency to effectiveness, rigid guardrails to flexible bounce ropes) alongside four boardroom AI value levers: synthesis, forecasting, monitoring, and debiasing.` },
+        ref: `IFTF — Leaders Make the Future (3rd Ed.) & Executive Decision-Making Review`
+      },
+      {
+        id: `S9`,
+        theme: `governance`,
+        year: `2024`,
+        themeLabel: { it: `Governance & Etica`, en: `Governance & Ethics` },
+        title: { it: `Examining Novel AI Applications in Organizational Strategic Decision-Making`, en: `Examining Novel AI Applications in Organizational Strategic Decision-Making` },
+        authors: `Preprints.org — Dynamic Capabilities & AI Alignment Study`,
+        summary: { it: `Analizza l'allineamento tra IA e capacità dinamiche d'impresa in aziende con ricavi >100M$, evidenziando l'urgenza di simbiosi uomo–IA, tutela della privacy e mitigazione dei bias algoritmici nelle decisioni strategiche.`, en: `Examines AI alignment with dynamic capabilities across large corporations (>$100M revenue), underscoring human-AI symbiosis, privacy safeguards, and algorithmic bias mitigation in strategic formulation.` },
+        ref: `Preprints.org — Strategic Management & Dynamic Capabilities Survey`
+      }
+    ];
+
+    const ROLES = [
+      { id: `exec`, it: `Executive / Direzione Generale`, en: `Executive / C-Suite` },
+      { id: `hr`, it: `HR Manager / People & Culture Lead`, en: `HR Manager / People & Culture Lead` },
+      { id: `middle`, it: `Team Leader / Middle Manager`, en: `Team Leader / Middle Manager` },
+      { id: `rep`, it: `Rappresentante Lavoratori / RSU / Works Council`, en: `Worker Representative / Works Council` },
+      { id: `tech`, it: `Data Lead / AI Governance Specialist`, en: `Data Lead / AI Governance Specialist` },
+      { id: `research`, it: `Ricercatore / Docente / Consulente`, en: `Researcher / Educator / Advisor` }
+    ];
+
+    const STAGES = [
+      { id: `1`, it: `Stadio 1 — Consapevolezza Analitica`, en: `Stage 1 — Analytical Awareness` },
+      { id: `2`, it: `Stadio 2 — Sperimentazione Silos / Informale`, en: `Stage 2 — Siloed / Informal Experimentation` },
+      { id: `3`, it: `Stadio 3 — Integrazione Analitica`, en: `Stage 3 — Analytical Integration` },
+      { id: `4`, it: `Stadio 4 — Decisione Aumentata & Governance`, en: `Stage 4 — Augmented Decision-Making & Governance` },
+      { id: `5`, it: `Stadio 5 — Organizzazione Aumentata Matura`, en: `Stage 5 — Mature Augmented Organization` }
+    ];
+
+    const MATRIX_CATEGORIES = [
+      { id: `all`, it: `Tutte (8)`, en: `All (8)` },
+      { id: `strategy`, it: `Strategia & Decisione`, en: `Strategy & Decision` },
+      { id: `workflow`, it: `Workflow & Competenze`, en: `Workflow & Skills` },
+      { id: `governance`, it: `Governance & Etica`, en: `Governance & Ethics` },
+      { id: `culture`, it: `Persone & Cultura`, en: `People & Culture` }
+    ];
+
+    const SOURCE_THEMES = [
+      { id: `all`, it: `Tutte (9)`, en: `All (9)` },
+      { id: `hrm`, it: `HRM & Lavoro`, en: `HRM & Work` },
+      { id: `leadership`, it: `Leadership & Decisione`, en: `Leadership & Decision` },
+      { id: `governance`, it: `Governance & Etica`, en: `Governance & Ethics` }
+    ];
+
+    let appState = {
+      lang: `it`,
+      selectedDim: `D1`,
+      activePreset: `informal`,
+      radarScores: [3, 2, 3, 1, 1, 2, 2, 3],
+      matrixFilter: `all`,
+      sourceFilter: `all`,
+      signatories: []
+    };
+
+    let radarChartInstance = null;
+    let latestSignatory = null;
+
+    function t(key) {
+      const pack = I18N_UI[appState.lang] || I18N_UI.it;
+      return pack[key] !== undefined ? pack[key] : key;
+    }
+
+    async function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+        try {
+          await window.notebookAppApi.setAppState({
+            lang: appState.lang,
+            selectedDim: appState.selectedDim,
+            activePreset: appState.activePreset,
+            radarScores: appState.radarScores,
+            matrixFilter: appState.matrixFilter,
+            sourceFilter: appState.sourceFilter,
+            signatories: appState.signatories
+          });
+        } catch (err) {
+          // Graceful fallback in static standalone mode
+        }
+      }
+    }
+
+    function applyTranslations() {
+      document.documentElement.lang = appState.lang;
+      document.title = t(`page_title`);
+
+      const btnIt = document.getElementById('btn-lang-it');
+      const btnEn = document.getElementById('btn-lang-en');
+      if (btnIt) btnIt.setAttribute('aria-pressed', appState.lang === 'it' ? 'true' : 'false');
+      if (btnEn) btnEn.setAttribute('aria-pressed', appState.lang === 'en' ? 'true' : 'false');
+
+      const heroTitle = document.getElementById('hero-title');
+      if (heroTitle) heroTitle.innerHTML = t(`hero_title_html`);
+
+      const nodes = document.querySelectorAll('[data-i18n]');
+      nodes.forEach((el) => {
+        const key = el.getAttribute('data-i18n');
+        if (key) el.textContent = t(key);
+      });
+    }
+
+    function renderKPIs() {
+      const container = document.getElementById('kpi-grid');
+      if (!container) return;
+      const lang = appState.lang;
+      container.innerHTML = KPIS.map((item) => `
+        <article class="figure-card">
+          <p class="figure-label">${item.label[lang]}</p>
+          <p class="figure-value">${item.value}</p>
+          <p class="figure-delta">${item.delta[lang]}</p>
+          <p class="figure-source">${item.source[lang]}</p>
+        </article>
+      `).join('');
+    }
+
+    function renderClauses() {
+      const list = document.getElementById('clause-list');
+      if (!list) return;
+      const lang = appState.lang;
+      list.innerHTML = CLAUSES.map((c) => `
+        <li class="clause-item">
+          <span class="clause-num">${c.num}</span>
+          <div>
+            <p class="clause-title">${c.title[lang]}</p>
+            <p class="clause-desc">${c.desc[lang]}</p>
+          </div>
+        </li>
+      `).join('');
+    }
+
+    function renderDimensions() {
+      const grid = document.getElementById('dimensions-grid');
+      const detail = document.getElementById('dim-detail-panel');
+      if (!grid || !detail) return;
+      const lang = appState.lang;
+
+      grid.innerHTML = DIMENSIONS.map((d) => {
+        const selected = d.id === appState.selectedDim ? 'true' : 'false';
+        return `
+          <button type="button" class="dim-card" role="tab" aria-selected="${selected}" onclick="selectDimension('${d.id}')">
+            <span class="dim-code">${d.id} · ${d.domain[lang]}</span>
+            <h3 class="dim-title">${d.title[lang]}</h3>
+            <p class="dim-shift">${d.shift[lang]}</p>
+          </button>
+        `;
+      }).join('');
+
+      const active = DIMENSIONS.find((d) => d.id === appState.selectedDim) || DIMENSIONS[0];
+      detail.innerHTML = `
+        <div class="dim-detail-header">
+          <h3>${active.title[lang]}</h3>
+          <span class="tag-stamp">${active.domain[lang]}</span>
+        </div>
+        <div class="dim-detail-grid">
+          <div class="dim-detail-block">
+            <h4>${t('lbl_evidence')}</h4>
+            <p>${active.evidence[lang]}</p>
+          </div>
+          <div class="dim-detail-block">
+            <h4>${t('lbl_practice')}</h4>
+            <p>${active.practice[lang]}</p>
+          </div>
+          <div class="dim-detail-block">
+            <h4>${t('lbl_condition')}</h4>
+            <p>${active.metric[lang]}</p>
+          </div>
+        </div>
+      `;
+    }
+
+    function selectDimension(dimId) {
+      appState.selectedDim = dimId;
+      renderDimensions();
+      persistState();
+    }
+
+    function renderPresets() {
+      const row = document.getElementById('preset-row');
+      if (!row) return;
+      const lang = appState.lang;
+      row.innerHTML = PRESETS.map((p) => {
+        const active = appState.activePreset === p.id ? 'true' : 'false';
+        return `<button type="button" class="preset-btn" aria-pressed="${active}" onclick="applyPreset('${p.id}')">${p.label[lang]}</button>`;
+      }).join('');
+    }
+
+    function renderSliders() {
+      const grid = document.getElementById('sliders-grid');
+      if (!grid) return;
+      const lang = appState.lang;
+      grid.innerHTML = DIMENSIONS.map((d, idx) => {
+        const val = appState.radarScores[idx] || 3;
+        return `
+          <div class="slider-item">
+            <label for="slider-dim-${idx}">
+              <span>${d.id} ${d.short[lang]}</span>
+              <span id="slider-val-${idx}">${val}/5</span>
+            </label>
+            <input type="range" id="slider-dim-${idx}" min="1" max="5" step="1" value="${val}" oninput="updateRadarSlider(${idx}, this.value)">
+          </div>
+        `;
+      }).join('');
+    }
+
+    function updateRadarReadout() {
+      const sum = appState.radarScores.reduce((acc, v) => acc + Number(v), 0);
+      const avg = sum / appState.radarScores.length;
+      const avgEl = document.getElementById('radar-avg-val');
+      const stageEl = document.getElementById('radar-stage-label');
+      if (avgEl) avgEl.textContent = `${avg.toFixed(1)} / 5.0`;
+
+      let stageIndex = 0;
+      if (avg >= 4.3) stageIndex = 4;
+      else if (avg >= 3.5) stageIndex = 3;
+      else if (avg >= 2.6) stageIndex = 2;
+      else if (avg >= 1.8) stageIndex = 1;
+      else stageIndex = 0;
+
+      const stageObj = STAGES[stageIndex] || STAGES[0];
+      if (stageEl) stageEl.textContent = stageObj[appState.lang];
+    }
+
+    function renderRadarChart() {
+      const canvas = document.getElementById('radar-chart');
+      if (!canvas || typeof window.Chart === 'undefined') return;
+      const lang = appState.lang;
+      const labels = DIMENSIONS.map((d) => `${d.id} ${d.short[lang]}`);
+      const targetData = [4, 4, 4, 4, 4, 4, 4, 4];
+
+      if (radarChartInstance) {
+        radarChartInstance.data.labels = labels;
+        radarChartInstance.data.datasets[0].label = t('radar_dataset_label');
+        radarChartInstance.data.datasets[0].data = appState.radarScores.slice();
+        radarChartInstance.data.datasets[1].label = t('radar_target_label');
+        radarChartInstance.update();
+        updateRadarReadout();
+        return;
+      }
+
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+
+      radarChartInstance = new window.Chart(ctx, {
+        type: 'radar',
+        data: {
+          labels: labels,
+          datasets: [
+            {
+              label: t('radar_dataset_label'),
+              data: appState.radarScores.slice(),
+              borderColor: CHART_COLORS.primary,
+              backgroundColor: CHART_COLORS.primaryFill,
+              borderWidth: 2,
+              pointBackgroundColor: CHART_COLORS.primary,
+              pointRadius: 3
+            },
+            {
+              label: t('radar_target_label'),
+              data: targetData,
+              borderColor: CHART_COLORS.secondary,
+              backgroundColor: 'transparent',
+              borderWidth: 1.5,
+              borderDash: [4, 4],
+              pointRadius: 0
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: {
+            r: {
+              min: 0,
+              max: 5,
+              ticks: {
+                stepSize: 1,
+                backdropColor: 'transparent',
+                font: { size: 10 }
+              },
+              grid: {
+                color: CHART_COLORS.context
+              },
+              angleLines: {
+                color: CHART_COLORS.context
+              },
+              pointLabels: {
+                font: { size: 11, weight: '500' }
+              }
+            }
+          },
+          plugins: {
+            legend: {
+              position: 'bottom',
+              labels: {
+                boxWidth: 12,
+                font: { size: 11 }
+              }
+            }
+          }
+        }
+      });
+      updateRadarReadout();
+    }
+
+    function applyPreset(presetId) {
+      const found = PRESETS.find((p) => p.id === presetId);
+      if (!found) return;
+      appState.activePreset = presetId;
+      appState.radarScores = found.values.slice();
+      renderPresets();
+      renderSliders();
+      renderRadarChart();
+      persistState();
+    }
+
+    function updateRadarSlider(index, value) {
+      const num = Math.max(1, Math.min(5, parseInt(value, 10) || 1));
+      appState.radarScores[index] = num;
+      appState.activePreset = 'custom';
+      const valSpan = document.getElementById(`slider-val-${index}`);
+      if (valSpan) valSpan.textContent = `${num}/5`;
+      renderPresets();
+      renderRadarChart();
+      persistState();
+    }
+
+    function renderMatrixFilters() {
+      const container = document.getElementById('matrix-filters');
+      if (!container) return;
+      const lang = appState.lang;
+      container.innerHTML = MATRIX_CATEGORIES.map((c) => {
+        const pressed = appState.matrixFilter === c.id ? 'true' : 'false';
+        return `<button type="button" class="filter-btn" aria-pressed="${pressed}" onclick="setMatrixFilter('${c.id}')">${c[lang]}</button>`;
+      }).join('');
+    }
+
+    function renderMatrixTable() {
+      const tbody = document.getElementById('matrix-tbody');
+      if (!tbody) return;
+      const lang = appState.lang;
+      const filtered = appState.matrixFilter === 'all'
+        ? MATRIX_ROWS
+        : MATRIX_ROWS.filter((r) => r.cat === appState.matrixFilter);
+
+      tbody.innerHTML = filtered.map((r) => `
+        <tr>
+          <td>
+            <p class="matrix-axis-title">${r.axis[lang]}</p>
+            <span class="matrix-cat-tag">${r.catLabel[lang]}</span>
+          </td>
+          <td class="matrix-equilibrium">${r.equilibrium[lang]}</td>
+          <td class="matrix-risk">${r.technocratic[lang]}</td>
+          <td>${r.traditional[lang]}</td>
+          <td>
+            <div>${r.governance[lang]}</div>
+            <span class="matrix-metric">${r.metric}</span>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function setMatrixFilter(catId) {
+      appState.matrixFilter = catId;
+      renderMatrixFilters();
+      renderMatrixTable();
+      persistState();
+    }
+
+    function populateFormSelects() {
+      const roleSel = document.getElementById('input-role');
+      const prioSel = document.getElementById('input-priority');
+      const matSel = document.getElementById('input-maturity');
+      const lang = appState.lang;
+
+      if (roleSel) {
+        const prevRole = roleSel.value;
+        roleSel.innerHTML = ROLES.map((r) => `<option value="${r.id}">${r[lang]}</option>`).join('');
+        if (prevRole) roleSel.value = prevRole;
+      }
+      if (prioSel) {
+        const prevPrio = prioSel.value;
+        prioSel.innerHTML = DIMENSIONS.map((d) => `<option value="${d.id}">${d.title[lang]}</option>`).join('');
+        if (prevPrio) prioSel.value = prevPrio;
+      }
+      if (matSel) {
+        const prevMat = matSel.value;
+        matSel.innerHTML = STAGES.map((s) => `<option value="${s.id}">${s[lang]}</option>`).join('');
+        if (prevMat) matSel.value = prevMat;
+        else matSel.value = '2';
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function renderRegistry() {
+      const container = document.getElementById('registry-container');
+      const countEl = document.getElementById('registry-count');
+      if (!container || !countEl) return;
+      const lang = appState.lang;
+      const list = appState.signatories || [];
+      const noun = list.length === 1 ? t('count_singular') : t('count_plural');
+      countEl.textContent = `${list.length} ${noun}`;
+
+      if (list.length === 0) {
+        container.innerHTML = `
+          <div class="empty-state">
+            <p><strong>${t('empty_title')}</strong></p>
+            <p>${t('empty_desc')}</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = `
+        <ul class="registry-list">
+          ${list.map((entry) => {
+            const roleObj = ROLES.find((r) => r.id === entry.role) || ROLES[0];
+            const dimObj = DIMENSIONS.find((d) => d.id === entry.priority) || DIMENSIONS[0];
+            const orgPart = entry.org ? ` · ${escapeHtml(entry.org)}` : ``;
+            const countryPart = entry.country ? ` (${escapeHtml(entry.country)})` : ``;
+            const copTag = entry.joinCop ? `<span class="tag-stamp">${t('badge_cop')}</span>` : ``;
+            const noteHtml = entry.note ? `<p style="margin:0.4rem 0 0; font-size:0.875rem; color:var(--on-surface);">${escapeHtml(entry.note)}</p>` : ``;
+            return `
+              <li class="registry-item">
+                <div class="registry-item-top">
+                  <span class="registry-item-name">${escapeHtml(entry.name)}</span>
+                  <span class="registry-item-date">${escapeHtml(entry.date)} · ${escapeHtml(entry.code)}</span>
+                </div>
+                <div class="registry-item-role">${roleObj[lang]}${orgPart}${countryPart}</div>
+                ${noteHtml}
+                <div class="registry-item-tags">
+                  <span class="tag-stamp">${t('badge_manifesto')}</span>
+                  ${copTag}
+                  <span class="tag-stamp">${dimObj.id} ${dimObj.short[lang]}</span>
+                </div>
+              </li>
+            `;
+          }).join('')}
+        </ul>
+      `;
+    }
+
+    function renderLatestCertificate() {
+      const box = document.getElementById('certificate-box');
+      const nameEl = document.getElementById('cert-name');
+      const metaEl = document.getElementById('cert-meta');
+      if (!box || !nameEl || !metaEl) return;
+
+      const entry = latestSignatory || (appState.signatories.length > 0 ? appState.signatories[0] : null);
+      if (!entry) {
+        box.classList.add('hidden');
+        return;
+      }
+      const lang = appState.lang;
+      const roleObj = ROLES.find((r) => r.id === entry.role) || ROLES[0];
+      const dimObj = DIMENSIONS.find((d) => d.id === entry.priority) || DIMENSIONS[0];
+      const stageObj = STAGES.find((s) => s.id === entry.maturity) || STAGES[1];
+
+      nameEl.textContent = entry.name;
+      metaEl.textContent = `${roleObj[lang]}${entry.org ? ` — ${entry.org}` : ``} · ${dimObj.id} (${dimObj.short[lang]}) · ${stageObj[lang]} · ID: ${entry.code}`;
+      box.classList.remove('hidden');
+    }
+
+    function handlePledgeSubmit(event) {
+      event.preventDefault();
+      const nameInput = document.getElementById('input-name');
+      const roleInput = document.getElementById('input-role');
+      const orgInput = document.getElementById('input-org');
+      const countryInput = document.getElementById('input-country');
+      const prioInput = document.getElementById('input-priority');
+      const matInput = document.getElementById('input-maturity');
+      const noteInput = document.getElementById('input-note');
+      const chkManifesto = document.getElementById('chk-manifesto');
+      const chkCop = document.getElementById('chk-cop');
+
+      const errName = document.getElementById('err-name');
+      const errMan = document.getElementById('err-manifesto');
+      const feedback = document.getElementById('form-feedback');
+
+      if (!nameInput || !chkManifesto || !feedback) return;
+
+      const nameVal = nameInput.value.trim();
+      let valid = true;
+
+      if (nameVal.length < 2) {
+        if (errName) errName.classList.add('visible');
+        valid = false;
+      } else if (errName) {
+        errName.classList.remove('visible');
+      }
+
+      if (!chkManifesto.checked) {
+        if (errMan) errMan.classList.add('visible');
+        valid = false;
+      } else if (errMan) {
+        errMan.classList.remove('visible');
+      }
+
+      if (!valid) {
+        feedback.className = 'form-feedback error visible';
+        feedback.textContent = t('msg_form_err');
+        return;
+      }
+
+      const now = new Date();
+      const dateStr = now.toISOString().slice(0, 10);
+      const randCode = `AI8D-${now.getFullYear()}-${String(Math.floor(1000 + Math.random() * 9000))}`;
+
+      const entry = {
+        name: nameVal,
+        role: roleInput ? roleInput.value : 'hr',
+        org: orgInput ? orgInput.value.trim() : '',
+        country: countryInput ? countryInput.value.trim() : '',
+        priority: prioInput ? prioInput.value : 'D1',
+        maturity: matInput ? matInput.value : '2',
+        note: noteInput ? noteInput.value.trim() : '',
+        joinCop: chkCop ? chkCop.checked : false,
+        date: dateStr,
+        code: randCode
+      };
+
+      appState.signatories.unshift(entry);
+      latestSignatory = entry;
+
+      feedback.className = 'form-feedback success visible';
+      feedback.textContent = t('msg_form_ok');
+
+      nameInput.value = '';
+      if (orgInput) orgInput.value = '';
+      if (noteInput) noteInput.value = '';
+
+      renderRegistry();
+      renderLatestCertificate();
+      persistState();
+    }
+
+    function triggerDownload(content, contentType, filename) {
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === 'function') {
+        window.notebookAppApi.triggerFileDownload({
+          content: content,
+          contentType: contentType,
+          encoding: 'UTF-8',
+          filename: filename
+        });
+        return;
+      }
+      const blob = new Blob([content], { type: `${contentType};charset=utf-8` });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    function downloadManifestoTxt() {
+      const lang = appState.lang;
+      const lines = [
+        t('page_title'),
+        `============================================================`,
+        ``,
+        t('manifesto_p1'),
+        ``,
+        t('manifesto_p2'),
+        ``,
+        t('manifesto_quote'),
+        t('manifesto_quote_cite'),
+        ``,
+        `--- ${t('clauses_heading')} ---`,
+        ...CLAUSES.map((c) => `${c.num}. ${c.title[lang]}: ${c.desc[lang]}`),
+        ``,
+        `--- ${t('sec2_title')} ---`,
+        ...DIMENSIONS.map((d) => `${d.title[lang]}\n  ${d.shift[lang]}\n  ${d.practice[lang]}`)
+      ];
+      triggerDownload(lines.join('\n'), 'text/plain', `manifesto-manager-ia-8d-${lang}.txt`);
+    }
+
+    function downloadLatestCertificate() {
+      const entry = latestSignatory || (appState.signatories.length > 0 ? appState.signatories[0] : null);
+      if (!entry) return;
+      const lang = appState.lang;
+      const roleObj = ROLES.find((r) => r.id === entry.role) || ROLES[0];
+      const dimObj = DIMENSIONS.find((d) => d.id === entry.priority) || DIMENSIONS[0];
+      const stageObj = STAGES.find((s) => s.id === entry.maturity) || STAGES[1];
+
+      const lines = [
+        `============================================================`,
+        t('cert_kicker').toUpperCase(),
+        t('page_title'),
+        `============================================================`,
+        ``,
+        `ID: ${entry.code}`,
+        `${t('lbl_name').replace(' *', '')}: ${entry.name}`,
+        `${t('lbl_role').replace(' *', '')}: ${roleObj[lang]}`,
+        `${t('lbl_org')}: ${entry.org || '-'}`,
+        `${t('lbl_country')}: ${entry.country || '-'}`,
+        `${t('lbl_priority')}: ${dimObj.title[lang]}`,
+        `${t('lbl_maturity')}: ${stageObj[lang]}`,
+        `${t('badge_cop')}: ${entry.joinCop ? 'Yes / Sì' : 'No'}`,
+        `Date: ${entry.date}`,
+        entry.note ? `\nNote: ${entry.note}` : ``,
+        ``,
+        t('lbl_chk_manifesto')
+      ];
+      triggerDownload(lines.join('\n'), 'text/plain', `attestato-${entry.code}.txt`);
+    }
+
+    function exportRegistryCsv() {
+      const feedback = document.getElementById('form-feedback');
+      if (!appState.signatories || appState.signatories.length === 0) {
+        if (feedback) {
+          feedback.className = 'form-feedback error visible';
+          feedback.textContent = t('msg_csv_empty');
+        }
+        return;
+      }
+      const header = [`ID`, `Date`, `Name`, `Role`, `Organization`, `Country`, `Priority_Dimension`, `Maturity_Stage`, `Join_CoP`, `Note`];
+      const rows = appState.signatories.map((e) => [
+        e.code, e.date, e.name, e.role, e.org, e.country, e.priority, e.maturity, e.joinCop ? 'true' : 'false', e.note
+      ].map((cell) => `"${String(cell || '').replace(/"/g, '""')}"`).join(','));
+
+      const csv = [header.join(','), ...rows].join('\n');
+      triggerDownload(csv, 'text/csv', `registro-cop-manager-ia.csv`);
+    }
+
+    function handleResetRegistry(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = t('btn_clear_confirm');
+        return;
+      }
+      btn.dataset.armed = 'false';
+      btn.textContent = t('btn_clear_reg');
+      appState.signatories = [];
+      latestSignatory = null;
+      renderRegistry();
+      renderLatestCertificate();
+      const feedback = document.getElementById('form-feedback');
+      if (feedback) {
+        feedback.className = 'form-feedback success visible';
+        feedback.textContent = t('msg_reg_cleared');
+      }
+      persistState();
+    }
+
+    function renderSourceFilters() {
+      const container = document.getElementById('source-filters');
+      if (!container) return;
+      const lang = appState.lang;
+      container.innerHTML = SOURCE_THEMES.map((th) => {
+        const pressed = appState.sourceFilter === th.id ? 'true' : 'false';
+        return `<button type="button" class="filter-btn" aria-pressed="${pressed}" onclick="setSourceFilter('${th.id}')">${th[lang]}</button>`;
+      }).join('');
+    }
+
+    function renderSources() {
+      const grid = document.getElementById('sources-grid');
+      if (!grid) return;
+      const lang = appState.lang;
+      const filtered = appState.sourceFilter === 'all'
+        ? SOURCES
+        : SOURCES.filter((s) => s.theme === appState.sourceFilter);
+
+      grid.innerHTML = filtered.map((s) => `
+        <article class="source-card">
+          <div>
+            <div class="source-meta">
+              <span class="tag-stamp">${s.themeLabel[lang]}</span>
+              <span class="source-year">${s.year}</span>
+            </div>
+            <h3 class="source-title" style="margin-top:0.65rem;">${s.title[lang]}</h3>
+            <p class="source-authors" style="margin-top:0.35rem;">${s.authors}</p>
+            <p class="source-summary" style="margin-top:0.5rem;">${s.summary[lang]}</p>
+          </div>
+          <div class="source-ref">${s.ref}</div>
+        </article>
+      `).join('');
+    }
+
+    function setSourceFilter(themeId) {
+      appState.sourceFilter = themeId;
+      renderSourceFilters();
+      renderSources();
+      persistState();
+    }
+
+    function downloadBibliographyTxt() {
+      const lang = appState.lang;
+      const lines = [
+        t('sec5_title'),
+        `============================================================`,
+        ``,
+        ...SOURCES.map((s, idx) => `${idx + 1}. ${s.authors} (${s.year}). ${s.title[lang]}. [${s.ref}]\n   ${s.summary[lang]}\n`)
+      ];
+      triggerDownload(lines.join('\n'), 'text/plain', `fonti-scientifiche-manager-ia-${lang}.txt`);
+    }
+
+    function renderAll() {
+      applyTranslations();
+      renderKPIs();
+      renderClauses();
+      renderDimensions();
+      renderPresets();
+      renderSliders();
+      renderRadarChart();
+      renderMatrixFilters();
+      renderMatrixTable();
+      populateFormSelects();
+      renderRegistry();
+      renderLatestCertificate();
+      renderSourceFilters();
+      renderSources();
+    }
+
+    function setLanguage(lang) {
+      if (lang !== 'it' && lang !== 'en') return;
+      appState.lang = lang;
+      const resetBtn = document.getElementById('btn-clear-reg');
+      if (resetBtn) resetBtn.dataset.armed = 'false';
+      renderAll();
+      persistState();
+    }
+
+    async function initApp() {
+      readCssTokens();
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            if (saved.lang === 'it' || saved.lang === 'en') appState.lang = saved.lang;
+            if (saved.selectedDim) appState.selectedDim = saved.selectedDim;
+            if (saved.activePreset) appState.activePreset = saved.activePreset;
+            if (Array.isArray(saved.radarScores) && saved.radarScores.length === 8) appState.radarScores = saved.radarScores;
+            if (saved.matrixFilter) appState.matrixFilter = saved.matrixFilter;
+            if (saved.sourceFilter) appState.sourceFilter = saved.sourceFilter;
+            if (Array.isArray(saved.signatories)) appState.signatories = saved.signatories;
+          }
+        } catch (err) {
+          // Proceed with defaults
+        }
+      }
+
+      renderAll();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initApp);
+    } else {
+      initApp();
+    }
+  </script>
+</body>
+</html>
